@@ -41,10 +41,10 @@ main{max-width:960px;margin:0 auto;padding:16px 14px 84px}
 .free{display:inline-block;background:#0E7C7B;color:#fff;font-weight:700;border-radius:20px;padding:3px 14px;font-size:14px;margin-top:10px}
 .ad{border:2px dashed #CFC4B2;border-radius:10px;color:#8A7F70;text-align:center;padding:16px 10px;margin:12px 0;background:#fff;font-size:14px}
 .ad b{display:block;font-size:15px;color:#6B6259}
-.filters{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:10px;margin-bottom:12px;box-shadow:0 1px 5px rgba(0,0,0,.07);position:sticky;top:64px;z-index:5}
+.filters{position:relative;margin-bottom:10px}
 .filters input,.filters select{width:100%;padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;min-height:48px;background:#fff}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:560px){.frow{grid-template-columns:1fr}.filters{top:108px}}
+@media(max-width:560px){.frow{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 5px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:7px;border:1px solid var(--line)}
 .card h3{font-size:17px;line-height:1.35}
@@ -156,8 +156,9 @@ nav a{padding:8px 9px;font-size:14.5px}
 .hero p{font-size:15px}
 .hcount{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;margin:10px 8px 0 0}
 .hcount b{font-size:16px}
-.filters{top:56px;padding:12px;gap:8px}
-@media(max-width:640px){.filters{top:96px}}
+/* --- v2.2 2027-01-01: filter gets out of the way — no sticky filter chrome; search+篩選 in one row, advanced panel floats as an overlay card below the row --- */
+.adv{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(43,38,32,.20);padding:14px;max-height:72vh;overflow-y:auto}
+.vrow{margin:0 0 2px}
 .frow2{display:flex;gap:8px}
 .frow2 input{flex:1;min-width:0}
 .ftoggle{flex:none;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:0 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
@@ -191,8 +192,8 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 
 <div class="filters">
 <div class="frow2"><input id="q" type="search" placeholder="搜尋：店名、工種、地區…" aria-label="搜尋"><button type="button" class="ftoggle" id="fToggle" aria-expanded="false" aria-controls="advFilters">篩選 ▾</button></div>
-<div class="chips" id="chips" role="group" aria-label="地區快選"><button type="button" class="chip on" data-chip="all">全部</button><button type="button" class="chip" data-chip="region:港島">港島</button><button type="button" class="chip" data-chip="region:九龍">九龍</button><button type="button" class="chip" data-chip="region:新界">新界</button><button type="button" class="chip" data-chip="area:沙田">沙田</button><button type="button" class="chip" data-chip="area:灣仔">灣仔</button><button type="button" class="chip" data-chip="area:銅鑼灣">銅鑼灣</button><button type="button" class="chip" data-chip="area:尖沙咀">尖沙咀</button></div>
 <div class="adv" id="advFilters" hidden>
+<div class="chips" id="chips" role="group" aria-label="地區快選"><button type="button" class="chip on" data-chip="all">全部</button><button type="button" class="chip" data-chip="region:港島">港島</button><button type="button" class="chip" data-chip="region:九龍">九龍</button><button type="button" class="chip" data-chip="region:新界">新界</button><button type="button" class="chip" data-chip="area:沙田">沙田</button><button type="button" class="chip" data-chip="area:灣仔">灣仔</button><button type="button" class="chip" data-chip="area:銅鑼灣">銅鑼灣</button><button type="button" class="chip" data-chip="area:尖沙咀">尖沙咀</button></div>
 <div class="frow">
 <select id="fArea" aria-label="地區"><option value="">全部地區</option><option value="馬鞍山">馬鞍山</option><option value="沙田">沙田</option><option value="新蒲崗">新蒲崗</option><option value="啟德">啟德</option><option value="何文田">何文田</option><option value="葵芳">葵芳</option><option value="荃灣">荃灣</option><option value="灣仔">灣仔</option><option value="尖沙咀">尖沙咀</option><option value="將軍澳">將軍澳</option><option value="大圍">大圍</option><option value="銅鑼灣">銅鑼灣</option><option value="西九龍">西九龍</option><option value="機場">機場</option></select>
 <select id="fRole" aria-label="工種"><option value="">全部工種</option><option>侍應/樓面</option><option>廚房</option><option>洗碗</option><option>水吧</option><option>主任/部長</option><option>其他</option></select>
@@ -202,7 +203,8 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <select id="fPay" aria-label="時薪下限"><option value="0">時薪下限：不限</option><option value="65">時薪 ≥ $65</option><option value="70">時薪 ≥ $70</option><option value="75">時薪 ≥ $75</option><option value="80">時薪 ≥ $80</option></select>
 </div>
 </div>
-<div class="vrow"><span class="small">顯示方式：</span><span class="vtoggle"><button type="button" id="vList" class="on">列表</button><button type="button" id="vCard">卡片</button></span><span class="small">列表模式一屏睇到更多工</span></div></div>
+</div>
+<div class="vrow"><span class="small">顯示方式：</span><span class="vtoggle"><button type="button" id="vList" class="on">列表</button><button type="button" id="vCard">卡片</button></span><span class="small">列表模式一屏睇到更多工</span></div>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"><article class="card job" data-date="2026-12-28" data-role="主任/部長"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="monthly" data-pmin="10.0"
