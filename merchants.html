@@ -134,6 +134,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tag[data-role="水吧"]{background:#FDF3DF;color:#8A5A00}
 .tag[data-role="主任/部長"]{background:#FDEEE3;color:#9A4A12}
 .tag[data-role="其他"]{background:#F3EDE2;color:#5C554B}
+
+/* --- v2.1 visual optimisation 2027-01-01: compact header/hero polish --- */
+.logo .lbfmark{color:#fff}
+header{padding:8px 14px}
+.logo{font-size:21px;min-height:40px}
+.logoimg{width:34px;height:34px;margin-right:8px}
+nav a{padding:8px 9px;font-size:14.5px}
+@media(max-width:640px){header .wrap{gap:4px}.logo{font-size:19px}nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;min-height:38px}}
+.hero{padding:18px;margin-bottom:12px}
+.hero h1{font-size:24px;margin-bottom:6px}
+.card,section.blk{box-shadow:0 1px 3px rgba(43,38,32,.06),0 4px 14px rgba(43,38,32,.05)}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="index.html"><img class="logoimg" src="assets/logo-mark.png" alt="" width="38" height="38">撈邊瓣 <span>LouBinFaan</span> <span class="lbfmark">LBF</span></a><nav><a href="index.html" class="">搵炒散</a><a href="merchants.html" class="on">商戶頁</a><a href="services.html" class="">搵家居服務</a><a href="register.html" class="">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
 <main>

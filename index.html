@@ -139,6 +139,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tag[data-role="水吧"]{background:#FDF3DF;color:#8A5A00}
 .tag[data-role="主任/部長"]{background:#FDEEE3;color:#9A4A12}
 .tag[data-role="其他"]{background:#F3EDE2;color:#5C554B}
+
+/* --- v2.1 visual optimisation 2027-01-01: compact header/hero, collapsible filters, records cards, profile pills --- */
+.logo .lbfmark{color:#fff}
+header{padding:8px 14px}
+.logo{font-size:21px;min-height:40px}
+.logoimg{width:34px;height:34px;margin-right:8px}
+nav a{padding:8px 9px;font-size:14.5px}
+@media(max-width:640px){header .wrap{gap:4px}.logo{font-size:19px}nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;min-height:38px}}
+.regionbar{margin-bottom:10px}
+.regionbar button{padding:9px;min-height:44px;font-size:16px}
+.herobanner{height:150px;object-fit:cover;object-position:center 42%;margin-bottom:10px}
+@media(max-width:640px){.herobanner{height:104px}}
+.hero{padding:16px 18px;margin-bottom:10px}
+.hero h1{font-size:23px;margin-bottom:6px}
+.hero p{font-size:15px}
+.hcount{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;margin:10px 8px 0 0}
+.hcount b{font-size:16px}
+.filters{top:56px;padding:12px;gap:8px}
+@media(max-width:640px){.filters{top:96px}}
+.frow2{display:flex;gap:8px}
+.frow2 input{flex:1;min-width:0}
+.ftoggle{flex:none;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:0 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
+.adv{display:grid;gap:10px}
+.adv[hidden]{display:none}
+.adrow{margin:2px 0}
+section.blk{padding:16px;margin-bottom:12px}
+.card,.jrow,section.blk{box-shadow:0 1px 3px rgba(43,38,32,.06),0 4px 14px rgba(43,38,32,.05)}
+.jrow{border-radius:14px}
+.filters input,.filters select{border-radius:12px}
+.reccard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FFFDF8;margin-bottom:10px}
+.reccard h3{font-size:16px;margin-bottom:2px}
+.recdesc{font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:4px}
+@media(min-width:760px){.recgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.recgrid .reccard{margin-bottom:0}}
+.chkrow{display:flex;flex-wrap:wrap;gap:8px}
+form.static .chk{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 14px;border:1.5px solid #D8CFC0;border-radius:20px;background:#fff;font-size:15px;white-space:nowrap;cursor:pointer;line-height:1.2}
+form.static .chk input{width:18px;height:18px;padding:0;border:0;flex:none;accent-color:var(--accent2)}
+form.static .chk:has(input:checked){background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btnrow{display:flex;gap:10px}
+#profForm .savebtn{flex:1}
+#profForm .clearbtn{flex:none;background:#fff;color:var(--muted);border:1.5px solid #D8CFC0;border-radius:10px;padding:0 18px;font-size:15px;font-weight:700;min-height:48px;cursor:pointer}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="index.html"><img class="logoimg" src="assets/logo-mark.png" alt="" width="38" height="38">撈邊瓣 <span>LouBinFaan</span> <span class="lbfmark">LBF</span></a><nav><a href="index.html" class="on">搵炒散</a><a href="merchants.html" class="">商戶頁</a><a href="services.html" class="">搵家居服務</a><a href="register.html" class="">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
 <main>
@@ -147,10 +187,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <img class="herobanner" src="assets/hero.png" alt="撈邊瓣 LouBinFaan — 我想返工嗰時，得閒嗰時，隨時都搵到工" width="1600" height="900">
 <div class="hero"><h1>邊度缺人，我哋每日幫你搵齊</h1>
 <p>餐飲炒散邊度請人、時薪幾多；家居服務市價幾多 — 全部嚟自公開帖文同商戶公開價目，逐條標明來源同日期。</p>
-<span class="free">完全免費 · 用戶同商戶都唔收錢</span></div>
-<div class="ad"><b>廣告位（招租中）</b>廣告查詢請經「關於」頁聯絡 — 廣告唔影響本站內容排序</div>
+<span class="hcount">而家有 <b id="heroCount">29</b> 份香港工請緊人</span><span class="free">完全免費 · 用戶同商戶都唔收錢</span></div>
+
 <div class="filters">
-<input id="q" type="search" placeholder="搜尋：店名、工種、地區…" aria-label="搜尋">
+<div class="frow2"><input id="q" type="search" placeholder="搜尋：店名、工種、地區…" aria-label="搜尋"><button type="button" class="ftoggle" id="fToggle" aria-expanded="false" aria-controls="advFilters">篩選 ▾</button></div>
+<div class="chips" id="chips" role="group" aria-label="地區快選"><button type="button" class="chip on" data-chip="all">全部</button><button type="button" class="chip" data-chip="region:港島">港島</button><button type="button" class="chip" data-chip="region:九龍">九龍</button><button type="button" class="chip" data-chip="region:新界">新界</button><button type="button" class="chip" data-chip="area:沙田">沙田</button><button type="button" class="chip" data-chip="area:灣仔">灣仔</button><button type="button" class="chip" data-chip="area:銅鑼灣">銅鑼灣</button><button type="button" class="chip" data-chip="area:尖沙咀">尖沙咀</button></div>
+<div class="adv" id="advFilters" hidden>
 <div class="frow">
 <select id="fArea" aria-label="地區"><option value="">全部地區</option><option value="馬鞍山">馬鞍山</option><option value="沙田">沙田</option><option value="新蒲崗">新蒲崗</option><option value="啟德">啟德</option><option value="何文田">何文田</option><option value="葵芳">葵芳</option><option value="荃灣">荃灣</option><option value="灣仔">灣仔</option><option value="尖沙咀">尖沙咀</option><option value="將軍澳">將軍澳</option><option value="大圍">大圍</option><option value="銅鑼灣">銅鑼灣</option><option value="西九龍">西九龍</option><option value="機場">機場</option></select>
 <select id="fRole" aria-label="工種"><option value="">全部工種</option><option>侍應/樓面</option><option>廚房</option><option>洗碗</option><option>水吧</option><option>主任/部長</option><option>其他</option></select>
@@ -159,7 +201,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <select id="fType" aria-label="薪酬類型"><option value="">時薪＋月薪</option><option value="hourly">時薪</option><option value="monthly">月薪</option></select>
 <select id="fPay" aria-label="時薪下限"><option value="0">時薪下限：不限</option><option value="65">時薪 ≥ $65</option><option value="70">時薪 ≥ $70</option><option value="75">時薪 ≥ $75</option><option value="80">時薪 ≥ $80</option></select>
 </div>
-<div class="chips" id="chips" role="group" aria-label="地區快選"><button type="button" class="chip on" data-chip="all">全部</button><button type="button" class="chip" data-chip="region:港島">港島</button><button type="button" class="chip" data-chip="region:九龍">九龍</button><button type="button" class="chip" data-chip="region:新界">新界</button><button type="button" class="chip" data-chip="area:沙田">沙田</button><button type="button" class="chip" data-chip="area:灣仔">灣仔</button><button type="button" class="chip" data-chip="area:銅鑼灣">銅鑼灣</button><button type="button" class="chip" data-chip="area:尖沙咀">尖沙咀</button></div>
+</div>
 <div class="vrow"><span class="small">顯示方式：</span><span class="vtoggle"><button type="button" id="vList" class="on">列表</button><button type="button" id="vCard">卡片</button></span><span class="small">列表模式一屏睇到更多工</span></div></div>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"><article class="card job" data-date="2026-12-28" data-role="主任/部長"
@@ -485,7 +527,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="listwrap" id="listwrap"></div>
 <button type="button" id="moreBtn" class="btn morebtn" hidden>載入更多崗位</button>
 <p class="count" id="expiredNote"></p>
-<div class="ad"><b>廣告位（招租中）</b>廣告查詢請經「關於」頁聯絡 — 廣告唔影響本站內容排序</div>
+
 <section class="blk"><h2>唔使抄號碼，一撳就搵到人</h2>
 <p>招聘帖留低嘅 WhatsApp 號碼，我哋唔會抄出嚟貼喺本站。撳卡上面嘅「WhatsApp 查詢」，會直接開 WhatsApp 同招聘嗰邊傾 — 號碼唔會喺本站顯示。想睇清楚成個帖先，撳「去原帖」睇返原帖。</p></section>
 </div>
@@ -619,36 +661,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <section class="blk" id="myrecords"><h2>我的記錄</h2>
-<p class="small">以下記錄只存喺你呢部手機／電腦嘅瀏覽器度（localStorage），唔會上傳、唔使登記。換機或者清除瀏覽器資料就會冇晒 — 之後有帳號版先可以跨機同步。</p>
+<p class="small">記錄只存喺你部機，唔上傳、唔使登記。</p>
 <div id="waitMatches"></div>
-<h3 class="subh">最近睇過</h3><div id="recentList"><p class="small">暫時未有。撳開任何一份工嘅詳情、去原帖或者 WhatsApp 查詢，就會記低喺呢度，唔使再碌返去搵。</p></div>
-<h3 class="subh">返過嘅工</h3><div id="workedList"><p class="small">暫時未有。喺工卡撳「標記返過」，記低你返過邊啲工；同類新工出現嗰陣，會喺呢度提你。</p></div>
-<h3 class="subh">我嘅候補</h3><div id="waitList"><p class="small">暫時未有。份工啱但想排候補，喺工卡撳「加入候補」。</p></div>
-<p class="small"><strong>候補點運作（老實版）：</strong>候補只係記喺你部機，<strong>我哋唔會主動 send 訊息通知你</strong>（呢個版本未有主動通知功能）。你下次入嚟本站嗰陣，如果有同商戶／同工種／同地區嘅新工，會喺上面「候補有新工」嗰度提你。</p>
+<div class="recgrid">
+<div class="reccard"><h3>🕘 最近睇過</h3><p class="recdesc">撳開過嘅工會自動記低，唔使再碌返去搵。</p><div id="recentList"><p class="small">暫時未有。</p></div></div>
+<div class="reccard"><h3>✓ 返過嘅工</h3><p class="recdesc">喺工卡撳「標記返過」記低；同類新工出現會喺上面提示你。</p><div id="workedList"><p class="small">暫時未有。</p></div></div>
+<div class="reccard"><h3>📋 我嘅候補</h3><p class="recdesc">候補只記喺你部機，唔會主動通知你；有同類新工，下次入嚟會喺上面見到。</p><div id="waitList"><p class="small">暫時未有。</p></div></div>
+</div>
 <button type="button" class="mini danger" id="clearRec">清除全部記錄</button>
 </section>
 <section class="blk" id="myprofile"><h2>我的檔案（唔使登記）</h2>
-<p class="small">填咗之後，撳任何一份工嘅「WhatsApp 查詢」，會自動幫你預填一段應徵開場白（你嘅工種＋經驗＋得閒時間），你睇啱先自己撳送出 — 我哋唔會代你 send 任何訊息。資料只存喺你部機，唔會上傳、唔會俾任何商戶睇到，除非你自己 send 出去。</p>
+<p class="small">填咗撳「WhatsApp 查詢」會自動預填應徵開場白，你睇啱先自己送出，我哋唔會代你 send。資料只存喺你部機。</p>
 <form class="static" id="profForm">
 <label>稱呼（唔使真名）<input id="pName" type="text" maxlength="20" placeholder="例如：阿 May"></label>
-<fieldset><legend>做開咩工種（可多選）</legend>
+<fieldset><legend>做開咩工種（可多選）</legend><div class="chkrow">
 <label class="chk"><input type="checkbox" name="prole" value="侍應/樓面">侍應/樓面</label>
 <label class="chk"><input type="checkbox" name="prole" value="廚房">廚房</label>
 <label class="chk"><input type="checkbox" name="prole" value="洗碗">洗碗</label>
 <label class="chk"><input type="checkbox" name="prole" value="水吧">水吧</label>
 <label class="chk"><input type="checkbox" name="prole" value="主任/部長">主任/部長</label>
 <label class="chk"><input type="checkbox" name="prole" value="其他">其他</label>
-</fieldset>
+</div></fieldset>
 <label>經驗（大約）<select id="pExp"><option value="">唔填</option><option>未有經驗</option><option>少於 1 年</option><option>1–3 年</option><option>3 年以上</option></select></label>
 <label>住邊區／返到邊幾區<input id="pArea" type="text" maxlength="30" placeholder="例如：住荃灣，九龍都返到"></label>
-<fieldset><legend>通常得閒（可多選）</legend>
+<fieldset><legend>通常得閒（可多選）</legend><div class="chkrow">
 <label class="chk"><input type="checkbox" name="pavail" value="平日">平日</label>
 <label class="chk"><input type="checkbox" name="pavail" value="週末">週末</label>
 <label class="chk"><input type="checkbox" name="pavail" value="夜晚">夜晚</label>
 <label class="chk"><input type="checkbox" name="pavail" value="隨時 call">隨時 call</label>
-</fieldset>
-<button type="submit">儲存檔案</button>
-<button type="button" class="mini" id="profClear">清除檔案</button>
+</div></fieldset>
+<div class="btnrow"><button type="submit" class="savebtn">儲存檔案</button><button type="button" class="clearbtn" id="profClear">清除檔案</button></div>
 <p class="small" id="profMsg"></p>
 </form>
 </section>
@@ -683,6 +725,7 @@ function apply() {
   document.getElementById(id).addEventListener('change', apply);
 });
 apply();
+var hc=document.getElementById('heroCount'); if(hc){var tn=0;document.querySelectorAll('.job').forEach(function(c){if(!c.dataset.expired)tn++}); hc.textContent=tn;}
 </script>
 <script>
 function setRegion(r){
@@ -773,6 +816,7 @@ function buildRows(cards,wrap){
 }
 buildRows(hkCards,document.getElementById('listwrap'));
 buildRows(moCards,document.getElementById('listwrapMO'));
+var adRow=document.createElement('div'); adRow.className='ad adrow'; adRow.innerHTML='<b>廣告位（招租中）</b>廣告查詢請經「關於」頁聯絡 — 廣告唔影響本站內容排序';
 
 /* ---------- per-card 返過 / 候補 buttons ---------- */
 allCards.forEach(function(c){
@@ -818,15 +862,15 @@ function renderRecords(){
   var recent=load(LS.recent,[]), worked=load(LS.worked,{}), wait=load(LS.wait,{});
   var rl=document.getElementById('recentList');
   rl.innerHTML=recent.length?recent.map(function(s){return recHTML(s)}).join('')
-    :'<p class="small">暫時未有。撳開任何一份工嘅詳情、去原帖或者 WhatsApp 查詢，就會記低喺呢度，唔使再碌返去搵。</p>';
+    :'<p class="small">暫時未有。</p>';
   var wk=Object.keys(worked).map(function(k){return worked[k]});
   document.getElementById('workedList').innerHTML=wk.length?wk.map(function(s){return recHTML(s,'<button type="button" class="mini" data-unwork="'+esc(s.key)+'">取消標記</button>')}).join('')
-    :'<p class="small">暫時未有。喺工卡撳「標記返過」，記低你返過邊啲工；同類新工出現嗰陣，會喺呢度提你。</p>';
+    :'<p class="small">暫時未有。</p>';
   var wt=Object.keys(wait).map(function(k){return wait[k]});
   document.getElementById('waitList').innerHTML=wt.length?wt.map(function(s){
       return '<div class="recitem"><div class="rmid"><div>'+esc(s.role)+' — '+esc(s.shop)+'</div><div class="rsub">'+esc(s.district)+' · '+esc(s.pay)+' · 出帖 '+esc(s.date)+'</div></div><button type="button" class="mini" data-unwait="'+esc(s.key)+'">取消候補</button></div>';
     }).join('')
-    :'<p class="small">暫時未有。份工啱但想排候補，喺工卡撳「加入候補」。</p>';
+    :'<p class="small">暫時未有。</p>';
   /* waitlist matching: remind on this visit only — no push, wording stays honest */
   var matches=[];
   wt.forEach(function(en){
@@ -841,7 +885,7 @@ function renderRecords(){
   if(matches.length){
     var seen={},items=[];
     matches.forEach(function(c){if(!seen[c._key]){seen[c._key]=1;items.push(recHTML(snap(c)))}});
-    wm.innerHTML='<div class="matchbox"><strong>候補有新工（'+items.length+'）</strong><p class="small">你候補嗰類工有新空缺。提提你：候補唔會有人主動通知你，係你今次入嚟先睇到呢個提示。</p>'+items.join('')+'</div>';
+    wm.innerHTML='<div class="matchbox"><strong>候補有新工（'+items.length+'）</strong><p class="small">你候補嗰類工有新空缺（候補唔會主動通知，入嚟先見到）。</p>'+items.join('')+'</div>';
   } else { wm.innerHTML=''; }
 }
 document.getElementById('myrecords').addEventListener('click',function(e){
@@ -906,6 +950,10 @@ document.addEventListener('click',function(e){
   if(c)markViewed(c);
 },true);
 
+/* ---------- advanced filter toggle ---------- */
+var fTgl=document.getElementById('fToggle'), advF=document.getElementById('advFilters');
+if(fTgl&&advF){fTgl.addEventListener('click',function(){var open=advF.hidden; advF.hidden=!open; fTgl.setAttribute('aria-expanded',String(open)); fTgl.textContent=open?'篩選 ▴':'篩選 ▾';});}
+
 /* ---------- chips + filter sync ---------- */
 function chipOK(c){
   if(chipState.kind==='all')return true;
@@ -953,6 +1001,10 @@ function syncRows(){
   });
   var total=hkCards.filter(function(c){return !c.dataset.expired&&c.style.display!=='none'}).length;
   document.getElementById('moreBtn').hidden=!(total>15&&!listExpanded);
+  var lw=document.getElementById('listwrap');
+  var vis=[].filter.call(lw.querySelectorAll('.jrow'),function(r){return r.style.display!=='none'});
+  if(vis.length>6){if(vis[5].nextSibling!==adRow)lw.insertBefore(adRow,vis[5].nextSibling);}
+  else if(adRow.parentNode!==lw){lw.appendChild(adRow);}
 }
 document.getElementById('moreBtn').addEventListener('click',function(){listExpanded=true; syncRows()});
 function setView(m){
