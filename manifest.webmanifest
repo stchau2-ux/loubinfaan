@@ -1,14 +1,14 @@
 {
  "name": "撈邊瓣 LouBinFaan",
  "short_name": "LBF",
- "description": "FB 群組搵唔返嘅炒散工同家居服務價錢，每日整理好俾你。完全免費。",
+ "description": "邊度缺人，每日幫你搵齊：香港同澳門餐飲炒散、兼職空缺同家居服務市價。完全免費。",
  "lang": "zh-Hant-HK",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#f7f7fa",
- "theme_color": "#1a1a2e",
+ "background_color": "#FFF9F0",
+ "theme_color": "#2B2620",
  "icons": [
   {
    "src": "icon-192.png",

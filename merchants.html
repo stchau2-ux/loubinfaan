@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>商戶頁｜邊度請人一頁睇晒 — 撈邊瓣 LouBinFaan</title>
+<meta name="description" content="撈邊瓣商戶頁：邊間餐廳、酒店請過咩工、最近幾時請人、而家請緊咩，一頁睇晒。資料嚟自公開招聘帖，每日更新，完全免費。">
+<link rel="canonical" href="https://stchau2-ux.github.io/loubinfaan/merchants.html">
+<meta name="theme-color" content="#2B2620">
+<meta property="og:type" content="website"><meta property="og:site_name" content="撈邊瓣 LouBinFaan">
+<meta property="og:title" content="商戶頁｜邊度請人一頁睇晒 — 撈邊瓣 LouBinFaan"><meta property="og:description" content="撈邊瓣商戶頁：邊間餐廳、酒店請過咩工、最近幾時請人、而家請緊咩，一頁睇晒。資料嚟自公開招聘帖，每日更新，完全免費。">
+<meta property="og:url" content="https://stchau2-ux.github.io/loubinfaan/merchants.html"><meta property="og:image" content="https://stchau2-ux.github.io/loubinfaan/assets/hero.png">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://stchau2-ux.github.io/loubinfaan/assets/hero.png"><meta name="twitter:title" content="商戶頁｜邊度請人一頁睇晒 — 撈邊瓣 LouBinFaan"><meta name="twitter:description" content="撈邊瓣商戶頁：邊間餐廳、酒店請過咩工、最近幾時請人、而家請緊咩，一頁睇晒。資料嚟自公開招聘帖，每日更新，完全免費。">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LouBinFaan">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2B2620;--accent:#D9432F;--accent2:#0E7C7B;--bg:#FFF9F0;--card:#fff;--muted:#6B6259;--line:#EAE2D6}
+html{font-size:17px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+header{background:var(--ink);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto;gap:8px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.logoimg{width:38px;height:38px;border-radius:50%;margin-right:9px;flex:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;padding:10px 10px;font-size:15px;min-height:44px;display:flex;align-items:center;border-radius:8px}
+nav a.on{color:#fff;font-weight:700;background:rgba(255,255,255,.12);box-shadow:inset 0 -3px 0 var(--accent)}
+main{max-width:960px;margin:0 auto;padding:16px 14px 84px}
+.hero{background:linear-gradient(135deg,var(--accent2),var(--ink));color:#fff;border-radius:16px;padding:26px 20px;margin-bottom:14px}
+.herobanner{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:14px}
+.hero h1{font-size:27px;line-height:1.3;margin-bottom:8px}
+.hero p{opacity:.94;font-size:16px}
+.free{display:inline-block;background:#0E7C7B;color:#fff;font-weight:700;border-radius:20px;padding:3px 14px;font-size:14px;margin-top:10px}
+.ad{border:2px dashed #CFC4B2;border-radius:10px;color:#8A7F70;text-align:center;padding:16px 10px;margin:12px 0;background:#fff;font-size:14px}
+.ad b{display:block;font-size:15px;color:#6B6259}
+.filters{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:10px;margin-bottom:12px;box-shadow:0 1px 5px rgba(0,0,0,.07);position:sticky;top:64px;z-index:5}
+.filters input,.filters select{width:100%;padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;min-height:48px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.frow{grid-template-columns:1fr}.filters{top:108px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 5px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:7px;border:1px solid var(--line)}
+.card h3{font-size:17px;line-height:1.35}
+.pay{color:var(--accent);font-weight:800;font-size:19px}
+.tag{display:inline-block;background:#F3EDE2;border-radius:6px;padding:2px 9px;font-size:13px;margin:0 4px 2px 0}
+.new{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700}
+.meta{font-size:13px;color:var(--muted)}
+.notes{font-size:14.5px}
+.src{margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.src a.go{background:var(--accent);color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.src a.sh{background:#25d366;color:#fff;text-decoration:none;padding:11px 13px;border-radius:10px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.count{font-size:15px;color:var(--muted);margin:6px 0 10px;font-weight:600}
+section.blk{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 1px 5px rgba(0,0,0,.07);border:1px solid var(--line)}
+section.blk h2{margin-bottom:8px;font-size:21px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.calc{display:grid;gap:10px;max-width:520px}
+.calc input,.calc select{padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;width:100%;min-height:48px}
+.calc button,.btn{background:var(--accent);color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;min-height:48px}
+.result{background:#fff7e0;border:1px solid #eed48a;border-radius:10px;padding:13px;font-size:15.5px}
+form.static{display:grid;gap:10px;max-width:520px}
+form.static input,form.static select,form.static textarea{padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;width:100%}
+form.static button{background:var(--accent);color:#fff;border:0;padding:12px;border-radius:10px;font-size:16px;font-weight:700;min-height:48px;cursor:pointer}
+.sharebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;gap:10px;padding:10px 14px;z-index:30;justify-content:center}
+.sharebar a{flex:1;max-width:220px;text-align:center;text-decoration:none;color:#fff;font-weight:700;padding:11px;border-radius:10px;font-size:15px;min-height:44px}
+.sharebar .wa{background:#25d366}.sharebar .fb{background:#1877f2}
+footer{max-width:960px;margin:0 auto;padding:6px 16px 26px;color:var(--muted);font-size:13.5px}
+footer a{color:var(--accent2)}
+.small{font-size:13.5px;color:var(--muted)}
+ul{padding-left:20px}
+.regionbar{display:flex;gap:8px;margin-bottom:14px}
+.regionbar button{flex:1;padding:12px;border:1.5px solid var(--accent2);background:#fff;color:var(--accent2);border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;min-height:48px}
+.regionbar button.on{background:var(--accent2);color:#fff}
+
+/* --- design polish 2027-01-01: hierarchy, spacing, local feel --- */
+.src a.sh{background:#eef7f0;color:#128c4a;border:1.5px solid #25d366}
+.src a.wa{background:#25d366;color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.pay{font-size:22px}
+.card h3{font-size:16px}
+.card{border-radius:16px;box-shadow:0 2px 10px rgba(26,26,46,.08)}
+section.blk{border-radius:16px}
+.lbfmark{background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:1px;margin-left:8px;vertical-align:middle}
+footer{border-top:1px solid var(--line);padding-top:14px}
+.qbtn{padding:8px 14px;min-height:40px;font-size:14px;margin-top:6px}
+
+/* --- v2 Phase A (guest mode) 2027-01-01: list mode / chips / records / profile --- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border:1.5px solid var(--accent2);background:#fff;color:var(--accent2);border-radius:20px;font-size:15px;font-weight:700;cursor:pointer;min-height:40px}
+.chip.on{background:var(--accent2);color:#fff}
+.vrow{display:flex;align-items:center;gap:10px}
+.vtoggle{display:flex;gap:6px}
+.vtoggle button{padding:8px 16px;border:1.5px solid #D8CFC0;background:#fff;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
+.vtoggle button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.listwrap{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.jrow{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+.jrow-main{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;min-height:62px}
+.jpay{font-size:18px;font-weight:800;color:var(--accent);line-height:1.25;flex:0 1 38%;min-width:0}
+.jmid{flex:1;min-width:0}
+.jrole{font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jsub{font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jwa{background:#25d366;color:#fff;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;flex:none}
+.jwa.alt{background:var(--accent)}
+.jdetail{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.jdetail[hidden]{display:none}
+.jdetail .src{margin-top:2px}
+.mini{padding:9px 13px;border:1.5px solid #D8CFC0;background:#fff;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
+.mini.on{background:#0E7C7B;border-color:#0E7C7B;color:#fff}
+.mini.danger{border-color:#d66;color:#c0392b}
+.minis{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.workedflag{color:#0E7C7B;font-size:12.5px;font-weight:800;white-space:nowrap}
+.morebtn{width:100%;margin-bottom:12px}
+.subh{font-size:17px;margin:14px 0 6px}
+.recitem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.recitem:last-child{border-bottom:0}
+.recitem .rpay{font-weight:800;color:var(--accent);font-size:16px;flex:0 1 34%;min-width:0}
+.recitem .rmid{flex:1;min-width:0;font-size:14.5px}
+.recitem .rmid .rsub{font-size:12.5px;color:var(--muted)}
+.matchbox{background:#fff7e0;border:1px solid #eed48a;border-radius:10px;padding:12px;margin:10px 0}
+form.static fieldset{border:1.5px solid #D8CFC0;border-radius:10px;padding:10px 12px}
+form.static legend{font-size:14px;padding:0 6px;color:var(--muted)}
+.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:15.5px}
+.chk input{width:20px;height:20px;flex:none}
+
+/* --- v2 design pass 2027-01-01: brand palette polish / focus / role tag tints --- */
+::selection{background:rgba(242,169,59,.45)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media(hover:hover){.card{transition:box-shadow .15s ease}.card:hover{box-shadow:0 4px 16px rgba(43,38,32,.13)}}
+.tag[data-role="侍應/樓面"]{background:#E2F2F1;color:#0B5F5E}
+.tag[data-role="廚房"]{background:#FDECEA;color:#A93226}
+.tag[data-role="洗碗"]{background:#E7F5F4;color:#14666B}
+.tag[data-role="水吧"]{background:#FDF3DF;color:#8A5A00}
+.tag[data-role="主任/部長"]{background:#FDEEE3;color:#9A4A12}
+.tag[data-role="其他"]{background:#F3EDE2;color:#5C554B}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="index.html"><img class="logoimg" src="assets/logo-mark.png" alt="" width="38" height="38">撈邊瓣 <span>LouBinFaan</span> <span class="lbfmark">LBF</span></a><nav><a href="index.html" class="">搵炒散</a><a href="merchants.html" class="on">商戶頁</a><a href="services.html" class="">搵家居服務</a><a href="register.html" class="">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
+<main>
+<div class="hero"><h1>商戶頁：邊間舖請緊人，一頁睇晒</h1>
+<p>以下商戶頁由我哋每日整理嘅公開招聘帖自動產生：邊間舖請過咩工、最近幾時請人、而家請緊咩 — 商戶唔使登記，頁面已經存在。</p>
+<span class="free">完全免費 · 資料嚟自公開帖文，詳情以原帖為準</span></div>
+<p class="count">共 15 間商戶 · 29 個空缺</p>
+<p class="small">商戶本人如需更正或移除資料，請睇<a href="about.html#takedown">下架政策</a>，或經 Facebook 專頁私訊聯絡我哋。商戶認領同管理自己頁面嘅功能，會喺下一階段推出。</p>
+<section class="blk merchant"><h2>人氣冰室</h2><p class="small">灣仔 (會展) · 最近出帖：2026-12-31 · 而家有 5 個空缺</p><div class="recitem"><div class="rpay">高達 HK$19500/月 (10h)</div><div class="rmid"><div>部長 (全職)</div><div class="rsub">灣仔 (會展) · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85298457708" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4494882044108762/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">高達 HK$18500/月 (10h) / HK$15500 (8h)</div><div class="rmid"><div>侍應 (全職)</div><div class="rsub">灣仔 (會展) · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85298457708" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4494882044108762/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">高達 HK$72/小時</div><div class="rmid"><div>兼職侍應</div><div class="rsub">灣仔 (會展) · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85298457708" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4494882044108762/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">高達 HK$19500/月 (10h)</div><div class="rmid"><div>水吧助理 (全職)</div><div class="rsub">灣仔 (會展) · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85261223637" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4494882044108762/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">高達 HK$75/小時</div><div class="rmid"><div>兼職水吧</div><div class="rsub">灣仔 (會展) · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85261223637" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4494882044108762/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>店名未公開（銅鑼灣）</h2><p class="small">銅鑼灣 · 最近出帖：2026-12-31 · 而家有 3 個空缺</p><div class="recitem"><div class="rpay">高達 HK$19000/月</div><div class="rmid"><div>全職侍應</div><div class="rsub">銅鑼灣 · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85297599159" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2067197943950094/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">高達 HK$21000/月</div><div class="rmid"><div>樓面主任 / 廚房主任 (全職)</div><div class="rsub">銅鑼灣 · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85297599159" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2067197943950094/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$68-70/小時</div><div class="rmid"><div>兼職廚房 / 侍應</div><div class="rsub">銅鑼灣 · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85297599159" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2067197943950094/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>日式集團餐廳（店名未公開）</h2><p class="small">銅鑼灣 · 最近出帖：2026-12-31 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">高達 HK$19000/月</div><div class="rmid"><div>全職廚師</div><div class="rsub">銅鑼灣 · 出帖 2026-12-31</div></div><a class="jwa" href="https://wa.me/85297599159" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2067197943950094/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>台式餐廳（店名未公開）</h2><p class="small">何文田廣場 / 葵芳廣場 · 最近出帖：2026-12-30 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$16000-17500/月</div><div class="rmid"><div>全職侍應</div><div class="rsub">何文田廣場 / 葵芳廣場 · 出帖 2026-12-30</div></div><a class="jwa" href="https://wa.me/85296300304" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4493012627629037/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>店名未公開（何文田廣場 / 葵芳廣場）</h2><p class="small">何文田廣場 / 葵芳廣場 · 最近出帖：2026-12-30 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$65/小時</div><div class="rmid"><div>兼職侍應</div><div class="rsub">何文田廣場 / 葵芳廣場 · 出帖 2026-12-30</div></div><a class="jwa" href="https://wa.me/85296300304" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4493012627629037/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>如心酒店</h2><p class="small">荃灣西 · 最近出帖：2026-12-30 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$85/小時</div><div class="rmid"><div>宴會侍應 (炒散)</div><div class="rsub">荃灣西 · 出帖 2026-12-30</div></div><a class="jwa" href="https://wa.me/85256267768" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4493219214275045/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>沙田串燒店（店名未公開）</h2><p class="small">沙田 · 最近出帖：2026-12-30 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$15500-16500/月</div><div class="rmid"><div>全職侍應</div><div class="rsub">沙田 · 出帖 2026-12-30</div></div><a class="jwa" href="https://wa.me/85254188874" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4492599381003695/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>店名未公開（沙田）</h2><p class="small">沙田 · 最近出帖：2026-12-30 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$55-60/小時</div><div class="rmid"><div>兼職侍應</div><div class="rsub">沙田 · 出帖 2026-12-30</div></div><a class="jwa" href="https://wa.me/85254188874" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4492599381003695/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>機場人氣一人火鍋店（店名未公開）</h2><p class="small">機場 · 最近出帖：2026-12-30 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$75-80/小時</div><div class="rmid"><div>兼職廚房</div><div class="rsub">機場 · 出帖 2026-12-30</div></div><a class="jwa" href="https://wa.me/85298116779" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2066798263990062/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>連鎖冰室集團</h2><p class="small">馬鞍山 / 沙田圍 / 新蒲崗 · 最近出帖：2026-12-28 · 而家有 6 個空缺</p><div class="recitem"><div class="rpay">HK$18500+/月 (10h)</div><div class="rmid"><div>主任 (全職)</div><div class="rsub">馬鞍山 / 沙田圍 / 新蒲崗 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85252773179" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491030827827217/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$17500+/月 (10h)</div><div class="rmid"><div>全職樓面</div><div class="rsub">馬鞍山 / 沙田圍 / 新蒲崗 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85252773179" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491030827827217/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$65-70/小時</div><div class="rmid"><div>兼職樓面</div><div class="rsub">馬鞍山 / 沙田圍 / 新蒲崗 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85252773179" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491030827827217/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$21000+/月 (10h)</div><div class="rmid"><div>大工 (全職廚房)</div><div class="rsub">馬鞍山 / 沙田圍 / 新蒲崗 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85252773179" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491030827827217/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$19000+/月 (10h)</div><div class="rmid"><div>全職廚房</div><div class="rsub">馬鞍山 / 沙田圍 / 新蒲崗 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85252773179" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491030827827217/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$70-75/小時</div><div class="rmid"><div>兼職廚房</div><div class="rsub">馬鞍山 / 沙田圍 / 新蒲崗 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85252773179" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491030827827217/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>啟德區西班牙餐廳（店名未公開）</h2><p class="small">啟德 · 最近出帖：2026-12-28 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$75-85/小時</div><div class="rmid"><div>兼職熱爐廚師 (長炒)</div><div class="rsub">啟德 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85256635003" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4490894227840877/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>Rosewood 香港瑰麗酒店</h2><p class="small">尖沙咀 · 最近出帖：2026-12-28 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$80/小時起; 特別日子 HK$90-120/小時</div><div class="rmid"><div>兼職/炒散樓面侍應</div><div class="rsub">尖沙咀 · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85266523548" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4491157277814572/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>樂天皇朝</h2><p class="small">西九龍 (環球匯 IGC) · 最近出帖：2026-12-28 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">底薪 HK$17000-22500/月</div><div class="rmid"><div>全職侍應/高級侍應/部長/副主任</div><div class="rsub">西九龍 (環球匯 IGC) · 出帖 2026-12-28</div></div><a class="jwa" href="https://wa.me/85291377208" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2064781097525112/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>店名未公開（沙田）</h2><p class="small">沙田、將軍澳、大圍 / 荃灣 / 銅鑼灣、銅鑼灣 · 最近出帖：2026-12-27 · 而家有 4 個空缺</p><div class="recitem"><div class="rpay">HK$70/小時</div><div class="rmid"><div>洗碗 (炒散)</div><div class="rsub">沙田 · 出帖 2026-12-27</div></div><a class="jwa" href="https://wa.me/85253040010" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4489610664635900/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$75/小時</div><div class="rmid"><div>洗碗 (炒散)</div><div class="rsub">將軍澳 · 出帖 2026-12-27</div></div><a class="jwa" href="https://wa.me/85253040010" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4489610664635900/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$70-75/小時</div><div class="rmid"><div>侍應 (炒散)</div><div class="rsub">大圍 / 荃灣 / 銅鑼灣 · 出帖 2026-12-27</div></div><a class="jwa" href="https://wa.me/85253040010" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4489610664635900/" target="_blank" rel="noopener">原帖</a></div><div class="recitem"><div class="rpay">HK$75/小時</div><div class="rmid"><div>廚房 (炒散)</div><div class="rsub">銅鑼灣 · 出帖 2026-12-27</div></div><a class="jwa" href="https://wa.me/85253040010" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/1590237851239877/permalink/4489610664635900/" target="_blank" rel="noopener">原帖</a></div></section>
+<section class="blk merchant"><h2>尖沙咀五星級奢華酒店（店名未公開）</h2><p class="small">尖沙咀 · 最近出帖：2026-12-27 · 而家有 1 個空缺</p><div class="recitem"><div class="rpay">HK$80/小時; 特別日子高達 HK$120/小時</div><div class="rmid"><div>兼職樓面侍應/廚房</div><div class="rsub">尖沙咀 · 出帖 2026-12-27</div></div><a class="jwa" href="https://wa.me/85261810121" target="_blank" rel="noopener">WhatsApp 查詢</a><a class="jwa alt" href="https://facebook.com/groups/300970933906146/permalink/2064204530916102/" target="_blank" rel="noopener">原帖</a></div></section>
+</main>
+<footer>撈邊瓣 LouBinFaan (LBF) — 免費資訊整理平台。本站資料嚟自公開帖文，詳情以原帖為準；本站唔刊登任何私人電話/WhatsApp 號碼。
+查詢或要求移除資料：<a href="about.html#takedown">睇下架政策</a>。資料更新：2027-01-01</footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
+</body></html>
