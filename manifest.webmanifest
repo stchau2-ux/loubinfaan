@@ -1,0 +1,25 @@
+{
+ "name": "斜桿港 SlashHK",
+ "short_name": "SlashHK",
+ "description": "FB 群組搵唔返嘅炒散工同家居服務價錢，每日整理好俾你。完全免費。",
+ "lang": "zh-Hant-HK",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f7f7fa",
+ "theme_color": "#1a1a2e",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
