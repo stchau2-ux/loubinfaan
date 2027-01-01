@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>搵家居服務｜斜桿港 SlashHK</title>
 <meta name="description" content="冷氣清洗同除甲醛市價幾多？斜桿港列出服務商已核實公開價帶（冷氣 $600/部起、除甲醛 $4/呎起）連即時估價器，免費查詢，唔收佣金。">
-<link rel="canonical" href="https://stchau2-ux.github.io/slashhk/services.html">
+<link rel="canonical" href="https://slashhk.example/services.html">
 <meta name="theme-color" content="#1a1a2e">
 <meta property="og:type" content="website"><meta property="og:site_name" content="斜桿港 SlashHK">
 <meta property="og:title" content="搵家居服務｜斜桿港 SlashHK"><meta property="og:description" content="冷氣清洗同除甲醛市價幾多？斜桿港列出服務商已核實公開價帶（冷氣 $600/部起、除甲醛 $4/呎起）連即時估價器，免費查詢，唔收佣金。">
-<meta property="og:url" content="https://stchau2-ux.github.io/slashhk/services.html"><meta property="og:image" content="https://stchau2-ux.github.io/slashhk/icon-512.png">
+<meta property="og:url" content="https://slashhk.example/services.html"><meta property="og:image" content="https://slashhk.example/icon-512.png">
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="搵家居服務｜斜桿港 SlashHK"><meta name="twitter:description" content="冷氣清洗同除甲醛市價幾多？斜桿港列出服務商已核實公開價帶（冷氣 $600/部起、除甲醛 $4/呎起）連即時估價器，免費查詢，唔收佣金。">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -73,9 +73,14 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 26px;color:var(--muted);fo
 footer a{color:var(--accent2)}
 .small{font-size:13.5px;color:var(--muted)}
 ul{padding-left:20px}
+.regionbar{display:flex;gap:8px;margin-bottom:14px}
+.regionbar button{flex:1;padding:12px;border:1.5px solid var(--accent2);background:#fff;color:var(--accent2);border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;min-height:48px}
+.regionbar button.on{background:var(--accent2);color:#fff}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="index.html">斜桿港 <span>SlashHK</span></a><nav><a href="index.html" class="">搵炒散</a><a href="services.html" class="on">搵家居服務</a><a href="register.html" class="">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
 <main>
+<div class="regionbar" role="tablist" aria-label="地區切換"><button type="button" id="btnHK" class="on" onclick="setRegion('hk')">香港</button><button type="button" id="btnMO" onclick="setRegion('mo')">澳門</button></div>
+<div id="viewHK">
 <div class="hero"><h1>家居服務市價參考</h1>
 <p>以下價錢全部嚟自服務商自己公開嘅價目頁/公開回覆（2027-01-01 核實），唔係我哋估嘅。實際報價以服務商確認為準。</p>
 <span class="free">免費查詢 · 不收佣金</span></div>
@@ -121,7 +126,7 @@ ul{padding-left:20px}
 <section class="blk"><h2>免費查詢</h2>
 <p>留低資料，我哋會照覆你，並免費轉介去有公開價目嘅服務商（未有合作夥伴之前都照覆，唔會收咗查詢冇下文）。唔收任何費用。</p>
 <p class="small">注意：本站係靜態網站，表格暫時以電郵方式送出（上線前 placeholder，唔會傳去任何真人號碼）。</p>
-<form class="static" action="mailto:stchau2@gmail.com" method="post" enctype="text/plain">
+<form class="static" action="mailto:hello@slashhk.example" method="post" enctype="text/plain">
 <input name="name" placeholder="點稱呼你" required>
 <input name="contact" placeholder="聯絡方法（電郵或電話，你自願提供）" required>
 <select name="service"><option>冷氣清洗</option><option>除甲醛</option><option>兩樣都想問</option></select>
@@ -131,6 +136,23 @@ ul{padding-left:20px}
 <button type="submit">送出查詢（電郵）</button>
 </form></section>
 <div class="ad"><b>廣告位（招租中）</b>廣告唔影響本站價目內容</div>
+</div>
+<div id="viewMO" hidden>
+<div class="hero"><h1>澳門家居服務市價參考</h1>
+<p>以下價錢全部嚟自澳門服務商自己公開嘅價目頁（2027-01-01 核實），唔係我哋估嘅。實際報價以服務商確認為準。</p>
+<span class="free">免費查詢 · 不收佣金</span></div>
+<section class="blk"><h2>澳門已核實價目 — 澳門裝修站</h2>
+<table>
+<tr><th>項目</th><th>價錢</th><th>來源</th></tr>
+<tr><td>洗冷氣機（1–2 匹）</td><td>MOP350 起／台（以檢查報價為準）<br>註：同頁標題另寫「清洗冷氣 300 元」，兩個數字並列，以商戶確認為準</td>
+<td><a href="https://www.ds-101.com/handyman" target="_blank" rel="noopener">澳門裝修站 ds-101.com 官方價目頁</a></td></tr>
+<tr><td>添加雪種</td><td>MOP400 起／台</td><td>同上</td></tr>
+<tr><td>檢查費</td><td>澳門／氹仔 MOP250；路環 MOP300</td><td>同上</td></tr>
+<tr><td>除甲醛（日本空氣觸媒）</td><td>MOP4.5／呎（呎數以現場報價為準）</td><td>同上</td></tr>
+</table>
+<p style="margin-top:8px">其他澳門服務商（澳門龍飛冷氣、澳門芝麻開門、SUPERBLUE 藍天除甲醛）<strong>未有公開價目</strong>，要檢查後先報價 — 我哋唔會作一個價出嚟。</p>
+</section>
+</div>
 <script>
 function calcAC(){const n=Math.max(1,parseInt(document.getElementById('acN').value||'1'));
  const total = n===1?800:600*n;
@@ -139,7 +161,17 @@ function calcFM(){const a=parseFloat(document.getElementById('fmA').value||'0');
  const parts=document.getElementById('fmT').value.split(','); const rate=Number(parts[0]), min=Number(parts[1]);
  const total=Math.max(a*rate,min);
  document.getElementById('fmR').textContent='估算：'+a+' 呎 × $'+rate+' = $'+(a*rate).toLocaleString()+'，最低消費 $'+min.toLocaleString()+' → 約 HK$'+total.toLocaleString()+'（實際以服務商確認為準）。';}
-</script></main>
+</script>
+<script>
+function setRegion(r){
+ document.getElementById('viewHK').hidden=(r!=='hk');
+ document.getElementById('viewMO').hidden=(r!=='mo');
+ document.getElementById('btnHK').classList.toggle('on',r==='hk');
+ document.getElementById('btnMO').classList.toggle('on',r==='mo');
+ window.scrollTo(0,0);
+}
+</script>
+</main>
 <div class="sharebar"><a class="wa" href="https://wa.me/?text=%E6%96%9C%E6%A1%BF%E6%B8%AF%EF%BC%9A%E5%86%B7%E6%B0%A3%E6%B8%85%E6%B4%97/%E9%99%A4%E7%94%B2%E9%86%9B%E5%B8%82%E5%83%B9%E4%B8%80%E9%A0%81%E7%9D%87%E6%99%92%EF%BC%88%E5%B7%B2%E6%A0%B8%E5%AF%A6%E5%85%AC%E9%96%8B%E5%83%B9%EF%BC%8C%E5%85%8D%E8%B2%BB%EF%BC%89%20https%3A//slashhk.example/services.html" target="_blank" rel="noopener">WhatsApp 分享</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//slashhk.example/services.html" target="_blank" rel="noopener">Facebook 分享</a></div>
 <footer>斜桿港 SlashHK — 免費資訊整理平台。本站資料嚟自公開帖文，詳情以原帖為準；本站唔刊登任何私人電話/WhatsApp 號碼。
 查詢或要求移除資料：<a href="about.html#takedown">睇下架政策</a>。資料更新：2027-01-01</footer>
