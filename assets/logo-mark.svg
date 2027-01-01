@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="210 80 480 480">
+<!-- 撈邊瓣 LouBinFaan (LBF) — mark only (瓣人), for icons / header / avatar -->
+<rect x="210" y="80" width="480" height="480" fill="#FFF9F0"/>
+<g transform="translate(0,0) scale(1.0)">
+<path d="M466.7,128.7 A192,192 0 0 1 626.7,245.0 L542.1,280.9 A100,100 0 0 0 458.7,220.4 Z" fill="#D9432F"/>
+<path d="M637.1,276.8 A192,192 0 0 1 576.0,464.9 L515.6,395.5 A100,100 0 0 0 547.4,297.5 Z" fill="#F2A93B"/>
+<path d="M548.9,484.6 A192,192 0 0 1 351.1,484.6 L398.5,405.7 A100,100 0 0 0 501.5,405.7 Z" fill="#0E7C7B"/>
+<path d="M324.0,464.9 A192,192 0 0 1 262.9,276.8 L352.6,297.5 A100,100 0 0 0 384.4,395.5 Z" fill="#E86A33"/>
+<path d="M273.3,245.0 A192,192 0 0 1 433.3,128.7 L441.3,220.4 A100,100 0 0 0 357.9,280.9 Z" fill="#39A7A5"/>
+<circle cx="450" cy="320" r="92" fill="#FFD9A0"/>
+<circle cx="416.9" cy="312.6" r="6.9" fill="#2B2620"/>
+<circle cx="483.1" cy="312.6" r="6.9" fill="#2B2620"/>
+<path d="M430.7,340.2 Q450,367.8 469.3,340.2" fill="none" stroke="#2B2620" stroke-width="6.4" stroke-linecap="round"/>
+<circle cx="396.6" cy="345.8" r="12" fill="#D9432F" opacity="0.35"/>
+<circle cx="503.4" cy="345.8" r="12" fill="#D9432F" opacity="0.35"/>
+</g>
+</svg>
