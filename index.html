@@ -21,178 +21,284 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 -->
 <style>
+/* ============================================================
+   LouBinFaan v3 design system — 2027-01-01
+   One token system across all pages: palette / type / spacing /
+   radius / single shadow language. Presentation only.
+   ============================================================ */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#2B2620;--accent:#D9432F;--accent2:#0E7C7B;--bg:#FFF9F0;--card:#fff;--muted:#6B6259;--line:#EAE2D6}
+:root{
+  /* brand palette */
+  --red:#D9432F;--red-d:#B93324;--orange:#E86A33;--teal:#0E7C7B;--teal-l:#39A7A5;--yellow:#F2A93B;
+  --ink:#2B2620;--ink2:#4A4239;--bg:#FFF9F0;--card:#fff;--cream:#FFFDF8;--muted:#6B6259;
+  --line:#EAE2D6;--line2:#D8CFC0;--wa:#25D366;--wa-d:#128C4A;--fb:#1877F2;
+  /* type scale: pay > role > body > meta */
+  --t-pay:23px;--t-role:16px;--t-body:15px;--t-meta:12.5px;--t-h1:22px;--t-h2:19px;
+  /* spacing scale */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
+  /* radius scale */
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-pill:999px;
+  /* one shadow language: soft warm lift */
+  --sh:0 1px 2px rgba(43,38,32,.05),0 4px 14px rgba(43,38,32,.06);
+  --sh-up:0 2px 4px rgba(43,38,32,.06),0 12px 28px rgba(43,38,32,.13);
+  /* legacy aliases (older rules below / inline hooks) */
+  --accent:var(--red);--accent2:var(--teal);
+}
 html{font-size:17px}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
-header{background:var(--ink);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+::selection{background:rgba(242,169,59,.45)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button{font-family:inherit}
+button:active,.btn:active,.chip:active,.cattile:active,.mini:active,.ftoggle:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- header (the only sticky element on any page) ---------- */
+header{background:var(--ink);color:#fff;padding:7px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(43,38,32,.25)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto;gap:8px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:800;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.logoimg{width:38px;height:38px;border-radius:50%;margin-right:9px;flex:none}
-.logo span{color:var(--accent)}
+.logo{font-size:20px;font-weight:800;color:#fff;text-decoration:none;min-height:40px;display:flex;align-items:center;letter-spacing:.01em}
+.logoimg{width:32px;height:32px;border-radius:50%;margin-right:8px;flex:none}
+.logo span{color:var(--red)}
+.logo .lbfmark{background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:1px;margin-left:8px}
 nav{display:flex;gap:2px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;padding:10px 10px;font-size:15px;min-height:44px;display:flex;align-items:center;border-radius:8px}
-nav a.on{color:#fff;font-weight:700;background:rgba(255,255,255,.12);box-shadow:inset 0 -3px 0 var(--accent)}
-main{max-width:960px;margin:0 auto;padding:16px 14px 84px}
-.hero{background:linear-gradient(135deg,var(--accent2),var(--ink));color:#fff;border-radius:16px;padding:26px 20px;margin-bottom:14px}
-.herobanner{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:14px}
-.hero h1{font-size:27px;line-height:1.3;margin-bottom:8px}
-.hero p{opacity:.94;font-size:16px}
-.free{display:inline-block;background:#0E7C7B;color:#fff;font-weight:700;border-radius:20px;padding:3px 14px;font-size:14px;margin-top:10px}
-.ad{border:2px dashed #CFC4B2;border-radius:10px;color:#8A7F70;text-align:center;padding:16px 10px;margin:12px 0;background:#fff;font-size:14px}
-.ad b{display:block;font-size:15px;color:#6B6259}
-.filters{position:relative;margin-bottom:10px}
-.filters input,.filters select{width:100%;padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;min-height:48px;background:#fff}
+nav a{color:#ddd;text-decoration:none;padding:8px 9px;font-size:14.5px;min-height:40px;display:flex;align-items:center;border-radius:8px}
+nav a.on{color:#fff;font-weight:700;background:rgba(255,255,255,.12);box-shadow:inset 0 -3px 0 var(--red)}
+@media(max-width:640px){header .wrap{gap:2px}.logo{font-size:18.5px}nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;min-height:38px}}
+main{max-width:960px;margin:0 auto;padding:14px 14px 40px}
+
+/* ---------- hero: compact brand strip (no banner above jobs) ---------- */
+.hero{background:linear-gradient(120deg,var(--teal),#0A5C5B 55%,var(--ink));color:#fff;border-radius:var(--r-l);padding:14px 16px;margin-bottom:12px;box-shadow:var(--sh)}
+.heroline{display:flex;align-items:center;gap:11px}
+.heromark{width:38px;height:38px;border-radius:11px;flex:none;background:#fff;padding:2px}
+.herotext{min-width:0}
+.hero h1{font-size:var(--t-h1);line-height:1.25;letter-spacing:.01em}
+.herotext p{font-size:13.5px;opacity:.92;line-height:1.4}
+.heropills{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;align-items:center}
+.hcount{display:inline-flex;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:var(--r-pill);padding:4px 13px;font-size:13.5px;font-weight:600}
+.hcount b{font-size:16px;margin:0 2px}
+.free{display:inline-flex;align-items:center;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:var(--r-pill);padding:4px 13px;font-size:13.5px}
+.herosub{font-size:12.5px;opacity:.85;margin-top:9px;line-height:1.45}
+/* legacy hero shapes on secondary pages (h1 + p + free directly) */
+.hero>p{font-size:14.5px;opacity:.94;margin-top:5px;line-height:1.5}
+.hero>p+.free{margin-top:10px}
+.herobanner{display:none}
+
+/* ---------- region switch: segmented control ---------- */
+.regionbar{display:flex;gap:3px;margin-bottom:12px;background:#F1E9DA;border-radius:var(--r-pill);padding:3px}
+.regionbar button{flex:1;padding:9px;border:0;background:transparent;color:var(--ink2);border-radius:var(--r-pill);font-size:16px;font-weight:700;cursor:pointer;min-height:44px;transition:background .15s,color .15s}
+.regionbar button.on{background:var(--ink);color:#fff;box-shadow:0 1px 4px rgba(43,38,32,.25)}
+
+/* ---------- buttons: one system ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border:1.5px solid var(--red);padding:12px 20px;border-radius:var(--r-m);font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;min-height:48px;transition:transform .08s ease,background .15s ease;line-height:1.3}
+.btn:hover{background:var(--red-d)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn-outline:hover{background:var(--cream)}
+.qbtn{padding:9px 16px;min-height:44px;font-size:14.5px;border-radius:11px;margin-top:6px}
+.morebtn{width:100%;margin-bottom:12px}
+
+/* ---------- search + filter (never sticky, never overlaying) ---------- */
+.filters{position:relative;margin-bottom:4px}
+.filters input,.filters select{width:100%;padding:12px;border:1.5px solid var(--line2);border-radius:var(--r-m);font-size:16px;min-height:48px;background:#fff;color:var(--ink)}
+.filters input:focus,.filters select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(14,124,123,.18)}
+.frow2{display:flex;gap:8px}
+.frow2 input{flex:1;min-width:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236B6259' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center;padding-left:40px}
+.ftoggle{flex:none;background:var(--ink);color:#fff;border:0;border-radius:var(--r-m);padding:0 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px;transition:transform .08s ease}
+.adv{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-up);padding:14px;max-height:72vh;overflow-y:auto;display:grid;gap:10px}
+.adv[hidden]{display:none}
+.adv:not([hidden]){animation:pop .16s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.frow{grid-template-columns:1fr}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 5px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:7px;border:1px solid var(--line)}
-.card h3{font-size:17px;line-height:1.35}
-.pay{color:var(--accent);font-weight:800;font-size:19px}
-.tag{display:inline-block;background:#F3EDE2;border-radius:6px;padding:2px 9px;font-size:13px;margin:0 4px 2px 0}
-.new{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700}
-.ubadge{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:800;margin-right:6px}
-.urgent{font-size:13.5px;color:var(--accent);font-weight:700}
-.req{font-size:13.5px;background:#FBF2DF;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
-.jurg{font-size:12.5px;color:var(--accent);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{font-size:13px;color:var(--muted)}
-.notes{font-size:14.5px}
-.src{margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-.src a.go{background:var(--accent);color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.src a.sh{background:#25d366;color:#fff;text-decoration:none;padding:11px 13px;border-radius:10px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.count{font-size:15px;color:var(--muted);margin:6px 0 10px;font-weight:600}
-section.blk{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 1px 5px rgba(0,0,0,.07);border:1px solid var(--line)}
-section.blk h2{margin-bottom:8px;font-size:21px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.calc{display:grid;gap:10px;max-width:520px}
-.calc input,.calc select{padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;width:100%;min-height:48px}
-.calc button,.btn{background:var(--accent);color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;min-height:48px}
-.result{background:#fff7e0;border:1px solid #eed48a;border-radius:10px;padding:13px;font-size:15.5px}
-form.static{display:grid;gap:10px;max-width:520px}
-form.static input,form.static select,form.static textarea{padding:12px;border:1.5px solid #D8CFC0;border-radius:10px;font-size:16px;width:100%}
-form.static button{background:var(--accent);color:#fff;border:0;padding:12px;border-radius:10px;font-size:16px;font-weight:700;min-height:48px;cursor:pointer}
-.sharebar{max-width:960px;margin:0 auto 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;gap:10px;padding:12px 14px;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.07)}
-.sharebar a{flex:1;max-width:220px;text-align:center;text-decoration:none;color:#fff;font-weight:700;padding:11px;border-radius:10px;font-size:15px;min-height:44px}
-.sharebar .wa{background:#25d366}.sharebar .fb{background:#1877f2}
-footer{max-width:960px;margin:0 auto;padding:6px 16px 26px;color:var(--muted);font-size:13.5px}
-footer a{color:var(--accent2)}
-.small{font-size:13.5px;color:var(--muted)}
-ul{padding-left:20px}
-.regionbar{display:flex;gap:8px;margin-bottom:14px}
-.regionbar button{flex:1;padding:12px;border:1.5px solid var(--accent2);background:#fff;color:var(--accent2);border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;min-height:48px}
-.regionbar button.on{background:var(--accent2);color:#fff}
-
-/* --- design polish 2027-01-01: hierarchy, spacing, local feel --- */
-.src a.sh{background:#eef7f0;color:#128c4a;border:1.5px solid #25d366}
-.src a.wa{background:#25d366;color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.pay{font-size:22px}
-.card h3{font-size:16px}
-.card{border-radius:16px;box-shadow:0 2px 10px rgba(26,26,46,.08)}
-section.blk{border-radius:16px}
-.lbfmark{background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:1px;margin-left:8px;vertical-align:middle}
-footer{border-top:1px solid var(--line);padding-top:14px}
-.qbtn{padding:8px 14px;min-height:40px;font-size:14px;margin-top:6px}
-
-/* --- v2 Phase A (guest mode) 2027-01-01: list mode / chips / records / profile --- */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 14px;min-height:38px;border:1.5px solid var(--accent2);background:#fff;color:var(--accent2);border-radius:20px;font-size:15px;font-weight:700;cursor:pointer;min-height:40px}
-.chip.on{background:var(--accent2);color:#fff}
-.vrow{display:flex;align-items:center;gap:10px}
-.vtoggle{display:flex;gap:6px}
-.vtoggle button{padding:8px 16px;border:1.5px solid #D8CFC0;background:#fff;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
-.vtoggle button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.listwrap{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.jrow{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
-.jrow-main{display:flex;align-items:center;gap:10px;padding:7px 10px;cursor:pointer;min-height:58px}
-.jpay{font-size:18px;font-weight:800;color:var(--accent);line-height:1.25;flex:0 1 38%;min-width:0}
-.jmid{flex:1;min-width:0}
-.jrole{font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jsub{font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jwa{background:#25d366;color:#fff;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;flex:none}
-.jwa.alt{background:var(--accent)}
-.jdetail{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.jdetail[hidden]{display:none}
-.jdetail .src{margin-top:2px}
-.mini{padding:9px 13px;border:1.5px solid #D8CFC0;background:#fff;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
-.mini.on{background:#0E7C7B;border-color:#0E7C7B;color:#fff}
-.mini.danger{border-color:#d66;color:#c0392b}
-.minis{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
-.workedflag{color:#0E7C7B;font-size:12.5px;font-weight:800;white-space:nowrap}
-.morebtn{width:100%;margin-bottom:12px}
-.subh{font-size:17px;margin:14px 0 6px}
-.recitem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.recitem:last-child{border-bottom:0}
-.recitem .rpay{font-weight:800;color:var(--accent);font-size:16px;flex:0 1 34%;min-width:0}
-.recitem .rmid{flex:1;min-width:0;font-size:14.5px}
-.recitem .rmid .rsub{font-size:12.5px;color:var(--muted)}
-.matchbox{background:#fff7e0;border:1px solid #eed48a;border-radius:10px;padding:12px;margin:10px 0}
-form.static fieldset{border:1.5px solid #D8CFC0;border-radius:10px;padding:10px 12px}
-form.static legend{font-size:14px;padding:0 6px;color:var(--muted)}
-.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:15.5px}
-.chk input{width:20px;height:20px;flex:none}
+.chip{flex:none;padding:8px 15px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:var(--r-pill);font-size:15px;font-weight:700;cursor:pointer;min-height:40px;transition:background .15s,color .15s,transform .08s}
+.chip.on{background:var(--teal);color:#fff}
 
-/* --- v2 design pass 2027-01-01: brand palette polish / focus / role tag tints --- */
-::selection{background:rgba(242,169,59,.45)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-@media(hover:hover){.card{transition:box-shadow .15s ease}.card:hover{box-shadow:0 4px 16px rgba(43,38,32,.13)}}
+/* ---------- category quick-entry tiles ---------- */
+.cattiles{display:flex;gap:8px;overflow-x:auto;padding:6px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cattiles::-webkit-scrollbar{display:none}
+.cattile{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:7px 15px;min-height:52px;min-width:76px;border:1.5px solid var(--line2);background:#fff;border-radius:14px;cursor:pointer;text-align:left;transition:background .15s,border-color .15s,transform .08s}
+.cattile .cl{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.25}
+.cattile .cn{font-size:12px;color:var(--muted);font-weight:600;line-height:1.2}
+.cattile.on{background:var(--teal);border-color:var(--teal)}
+.cattile.on .cl{color:#fff}
+.cattile.on .cn{color:rgba(255,255,255,.85)}
+
+/* ---------- view toggle + count ---------- */
+.vrow{display:flex;align-items:center;gap:10px;margin:2px 0}
+.vtoggle{display:inline-flex;gap:2px;background:#F1E9DA;border-radius:var(--r-pill);padding:3px}
+.vtoggle button{padding:7px 17px;border:0;background:transparent;border-radius:var(--r-pill);font-size:14.5px;font-weight:700;cursor:pointer;min-height:38px;color:var(--ink2);transition:background .15s,color .15s}
+.vtoggle button.on{background:var(--ink);color:#fff}
+.count{font-size:13.5px;color:var(--muted);margin:4px 0 10px;font-weight:600;letter-spacing:.05em}
+
+/* ---------- skeleton shimmer ---------- */
+.skelwrap{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.skelrow{height:66px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(100deg,#F4EEE1 40%,#FCF7EC 50%,#F4EEE1 60%);background-size:200% 100%;animation:shim 1.1s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.skelwrap.bye{opacity:0;transition:opacity .25s ease}
+
+/* ---------- empty state ---------- */
+.empty{text-align:center;padding:26px 16px 22px;background:var(--card);border:1.5px dashed var(--line2);border-radius:var(--r-l);margin-bottom:12px}
+.empty[hidden]{display:none}
+.empty svg{display:block;margin:0 auto}
+.emptyt{font-size:17px;font-weight:800;margin:10px 0 3px}
+.empty .small{margin-bottom:12px}
+
+/* ---------- employer initial tile ---------- */
+.tile{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex:none;line-height:1}
+.tc0{background:var(--red)}.tc1{background:var(--orange)}.tc2{background:var(--teal)}.tc3{background:var(--teal-l)}.tc4{background:var(--yellow);color:var(--ink)}.tc5{background:var(--ink)}
+
+/* ---------- badges ---------- */
+.new{display:inline-block;background:var(--red);color:#fff;border-radius:var(--r-pill);padding:2px 9px;font-size:11.5px;font-weight:800;letter-spacing:.03em;vertical-align:2px}
+.ubadge{display:inline-block;background:var(--red);color:#fff;border-radius:var(--r-pill);padding:1px 8px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-right:6px;vertical-align:1px}
+.urgent{font-size:13.5px;color:var(--red);font-weight:700}
+.jurg{font-size:12.5px;color:var(--red);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.req{font-size:13.5px;background:#FDF3DF;border:1px solid #F0D48C;border-radius:10px;padding:7px 10px;line-height:1.5}
+
+/* ---------- job list rows (default view) ---------- */
+.listwrap{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.jrow{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.jrow-main{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;min-height:64px;-webkit-tap-highlight-color:transparent}
+.jrow-main:active{background:#FFF6E9}
+.jpay{font-size:18.5px;font-weight:800;color:var(--red);line-height:1.25;letter-spacing:-.01em;margin:1px 0}
+.jmid{flex:1;min-width:0}
+.jrole{font-weight:700;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jsub{font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jwa{background:var(--wa);color:#fff;text-decoration:none;padding:10px 13px;border-radius:11px;font-size:14px;font-weight:700;min-height:46px;display:inline-flex;align-items:center;flex:none;transition:transform .08s}
+.jwa:active{transform:scale(.97)}
+.jwa.alt{background:var(--red)}
+.jdetail{border-top:1px solid var(--line);padding:11px 13px;display:flex;flex-direction:column;gap:7px;background:var(--cream)}
+.jdetail[hidden]{display:none}
+.jdetail:not([hidden]){animation:slidein .18s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.jdetail .src{margin-top:2px}
+
+/* ---------- job cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border-radius:var(--r-l);padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+@media(hover:hover){.card{transition:box-shadow .15s ease}.card:hover{box-shadow:var(--sh-up)}}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;line-height:1.35}
+.card h3 .tile{width:38px;height:38px;font-size:17px;border-radius:11px}
+.card h3 .shopn{flex:1;min-width:0}
+.card h3 .new{flex:none}
+.pay{color:var(--red);font-weight:800;font-size:var(--t-pay);line-height:1.25;letter-spacing:-.01em}
+.tag{display:inline-block;background:#F3EDE2;color:#5C554B;border-radius:var(--r-pill);padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 4px 3px 0}
 .tag[data-role="侍應/樓面"]{background:#E2F2F1;color:#0B5F5E}
 .tag[data-role="廚房"]{background:#FDECEA;color:#A93226}
 .tag[data-role="洗碗"]{background:#E7F5F4;color:#14666B}
 .tag[data-role="水吧"]{background:#FDF3DF;color:#8A5A00}
 .tag[data-role="主任/部長"]{background:#FDEEE3;color:#9A4A12}
+.tag[data-role="保安"]{background:#E8EEF7;color:#2C4A73}
+.tag[data-role="零售/店務"]{background:#FBEAF3;color:#8E2A5C}
+.tag[data-role="倉務"]{background:#EAF3E4;color:#3E6B1E}
+.tag[data-role="包裝/生產"]{background:#EFE9FB;color:#53389E}
+.tag[data-role="清潔"]{background:#E2F5EC;color:#14663F}
 .tag[data-role="其他"]{background:#F3EDE2;color:#5C554B}
+.notes{font-size:14.5px;color:var(--ink2);line-height:1.55}
+.meta{font-size:var(--t-meta);color:var(--muted);line-height:1.5}
+.src{margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.src a{text-decoration:none;font-weight:700;display:inline-flex;align-items:center;transition:transform .08s}
+.src a:active{transform:scale(.97)}
+.src a.go{background:var(--red);color:#fff;padding:11px 16px;border-radius:11px;font-size:15px;min-height:46px}
+.src a.wa{background:var(--wa);color:#fff;padding:11px 16px;border-radius:11px;font-size:15px;min-height:46px}
+.src a.sh{background:#EEF7F0;color:var(--wa-d);border:1.5px solid var(--wa);padding:10px 13px;border-radius:11px;font-size:14.5px;min-height:46px}
 
-/* --- v2.1 visual optimisation 2027-01-01: compact header/hero, collapsible filters, records cards, profile pills --- */
-.logo .lbfmark{color:#fff}
-header{padding:8px 14px}
-.logo{font-size:21px;min-height:40px}
-.logoimg{width:34px;height:34px;margin-right:8px}
-nav a{padding:8px 9px;font-size:14.5px}
-@media(max-width:640px){header .wrap{gap:4px}.logo{font-size:19px}nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;min-height:38px}}
-.regionbar{margin-bottom:10px}
-.regionbar button{padding:9px;min-height:44px;font-size:16px}
-.herobanner{height:150px;object-fit:cover;object-position:center 42%;margin-bottom:10px}
-@media(max-width:640px){.herobanner{height:104px}}
-.hero{padding:16px 18px;margin-bottom:10px}
-.hero h1{font-size:23px;margin-bottom:6px}
-.hero p{font-size:15px}
-.hcount{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;margin:10px 8px 0 0}
-.hcount b{font-size:16px}
-/* --- v2.2 2027-01-01: filter gets out of the way — no sticky filter chrome; search+篩選 in one row, advanced panel floats as an overlay card below the row --- */
-.adv{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(43,38,32,.20);padding:14px;max-height:72vh;overflow-y:auto}
-.vrow{margin:0 0 2px}
-.frow2{display:flex;gap:8px}
-.frow2 input{flex:1;min-width:0}
-.ftoggle{flex:none;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:0 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
-.adv{display:grid;gap:10px}
-.adv[hidden]{display:none}
+/* ---------- ad slot (in-flow only) ---------- */
+.ad{border:2px dashed #CFC4B2;border-radius:14px;color:#8A7F70;text-align:center;padding:15px 10px;margin:12px 0;background:var(--cream);font-size:14px}
+.ad b{display:block;font-size:15px;color:#6B6259}
 .adrow{margin:2px 0}
-section.blk{padding:16px;margin-bottom:12px}
-.card,.jrow,section.blk{box-shadow:0 1px 3px rgba(43,38,32,.06),0 4px 14px rgba(43,38,32,.05)}
-.jrow{border-radius:14px}
-.filters input,.filters select{border-radius:12px}
-.reccard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FFFDF8;margin-bottom:10px}
-.reccard h3{font-size:16px;margin-bottom:2px}
+
+/* ---------- sections ---------- */
+section.blk{background:var(--card);border-radius:var(--r-l);padding:18px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--line)}
+section.blk h2{margin-bottom:9px;font-size:var(--t-h2);letter-spacing:.02em;line-height:1.35}
+section.blk h2::before{content:"";display:inline-block;width:5px;height:19px;border-radius:3px;background:var(--red);margin-right:10px;vertical-align:-2px}
+section.merchant h2{display:flex;align-items:center;gap:10px}
+section.merchant h2::before{display:none}
+section.merchant h2 .tile{width:38px;height:38px;font-size:17px;border-radius:11px}
+.subh{font-size:17px;margin:14px 0 6px}
+
+/* ---------- tables + estimator ---------- */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-size:12.5px;letter-spacing:.07em;color:var(--muted);font-weight:700;text-align:left;border-bottom:2px solid var(--line);padding:8px 6px;vertical-align:top}
+td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:0}
+.calc{display:grid;gap:12px;max-width:520px;margin-top:6px}
+.calc label{font-size:14.5px;font-weight:600;color:var(--ink2);display:grid;gap:6px}
+.calc input,.calc select{padding:12px;border:1.5px solid var(--line2);border-radius:var(--r-m);font-size:16px;width:100%;min-height:48px;background:#fff;color:var(--ink)}
+.calc input:focus,.calc select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(14,124,123,.18)}
+.calc button{background:var(--red);color:#fff;border:0;padding:12px 20px;border-radius:var(--r-m);font-size:16px;font-weight:700;cursor:pointer;min-height:48px;transition:transform .08s}
+.calc button:active{transform:scale(.98)}
+.result{background:#FFF6DE;border:1px solid #EED48A;border-left:5px solid var(--yellow);border-radius:var(--r-m);padding:13px 14px;font-size:15.5px;line-height:1.55}
+
+/* ---------- records / profile ---------- */
+.recgrid{display:grid;gap:10px}
+@media(min-width:760px){.recgrid{grid-template-columns:1fr 1fr 1fr}.recgrid .reccard{margin-bottom:0}}
+.reccard{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--cream)}
+.reccard h3{font-size:15.5px;margin-bottom:2px}
 .recdesc{font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:4px}
-@media(min-width:760px){.recgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.recgrid .reccard{margin-bottom:0}}
+.recitem{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.recitem:last-child{border-bottom:0}
+.recitem .rpay{font-weight:800;color:var(--red);font-size:16px;flex:0 1 33%;min-width:0;line-height:1.3}
+.recitem .rmid{flex:1;min-width:0;font-size:14.5px}
+.recitem .rmid .rsub{font-size:12.5px;color:var(--muted)}
+.matchbox{background:#FFF6DE;border:1px solid #EED48A;border-radius:var(--r-m);padding:12px 13px;margin:10px 0}
+.workedflag{color:var(--teal);font-size:12.5px;font-weight:800;white-space:nowrap}
+.mini{padding:9px 13px;border:1.5px solid var(--line2);background:#fff;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;color:var(--ink);transition:transform .08s}
+.mini.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.mini.danger{border-color:#D66;color:#C0392B}
+.minis{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+form.static{display:grid;gap:12px;max-width:520px}
+form.static label{font-size:14.5px;font-weight:600;color:var(--ink2);display:grid;gap:6px}
+form.static input,form.static select,form.static textarea{padding:12px;border:1.5px solid var(--line2);border-radius:var(--r-m);font-size:16px;width:100%;min-height:48px;background:#fff;color:var(--ink);font-weight:400}
+form.static input:focus,form.static select:focus,form.static textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(14,124,123,.18)}
+form.static fieldset{border:1.5px solid var(--line2);border-radius:14px;padding:12px}
+form.static legend{font-size:14px;padding:0 6px;color:var(--muted);font-weight:600}
+form.static button[type="submit"]{background:var(--red);color:#fff;border:0;padding:12px;border-radius:var(--r-m);font-size:16px;font-weight:700;min-height:48px;cursor:pointer}
 .chkrow{display:flex;flex-wrap:wrap;gap:8px}
-form.static .chk{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 14px;border:1.5px solid #D8CFC0;border-radius:20px;background:#fff;font-size:15px;white-space:nowrap;cursor:pointer;line-height:1.2}
-form.static .chk input{width:18px;height:18px;padding:0;border:0;flex:none;accent-color:var(--accent2)}
-form.static .chk:has(input:checked){background:var(--accent2);border-color:var(--accent2);color:#fff}
+form.static .chk{display:inline-flex;align-items:center;gap:7px;margin:0;padding:9px 15px;border:1.5px solid var(--line2);border-radius:var(--r-pill);background:#fff;font-size:15px;white-space:nowrap;cursor:pointer;line-height:1.2;font-weight:600;color:var(--ink)}
+form.static .chk input{width:18px;height:18px;min-height:0;padding:0;border:0;flex:none;accent-color:var(--teal)}
+form.static .chk:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
 .btnrow{display:flex;gap:10px}
 #profForm .savebtn{flex:1}
-#profForm .clearbtn{flex:none;background:#fff;color:var(--muted);border:1.5px solid #D8CFC0;border-radius:10px;padding:0 18px;font-size:15px;font-weight:700;min-height:48px;cursor:pointer}
+#profForm .clearbtn{flex:none;background:#fff;color:var(--muted);border:1.5px solid var(--line2);border-radius:var(--r-m);padding:0 18px;font-size:15px;font-weight:700;min-height:48px;cursor:pointer}
+
+/* ---------- share bar (in-flow card, never fixed) ---------- */
+.sharebar{max-width:960px;margin:0 auto 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;gap:10px;padding:12px 14px;justify-content:center;box-shadow:var(--sh)}
+.sharebar a{flex:1;max-width:220px;text-align:center;text-decoration:none;color:#fff;font-weight:700;padding:11px;border-radius:11px;font-size:15px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s}
+.sharebar a:active{transform:scale(.97)}
+.sharebar .wa{background:var(--wa)}
+.sharebar .fb{background:var(--fb)}
+
+/* ---------- footer ---------- */
+footer{max-width:960px;margin:0 auto;padding:16px 16px 30px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);line-height:1.6}
+footer a{color:var(--teal);font-weight:600}
+.fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:10px}
+.fnav a{color:var(--ink2);text-decoration:none;font-weight:700;font-size:14px;min-height:34px;display:inline-flex;align-items:center}
+.fnav a:hover{color:var(--red)}
+.small{font-size:13.5px;color:var(--muted)}
+@media(max-width:640px){
+  /* compact hero on phones: jobs must start high on the first screen */
+  .hero{padding:12px 14px}
+  .hero h1{font-size:20px}
+  .heromark{width:34px;height:34px;border-radius:10px}
+  .heropills{margin-top:9px}
+  .herosub{margin-top:7px}
+  /* record / merchant rows: never crush the text column character-by-character */
+  .recitem{flex-wrap:wrap;row-gap:7px}
+  .recitem .rpay{flex:1 1 44%}
+  .recitem .rmid{flex:1 1 44%}
+  .recitem .jwa:first-of-type{margin-left:auto}
+}
+ul{padding-left:20px}
+section.blk p,section.blk li{line-height:1.65}
+section.blk p+p,section.blk p+ul,section.blk ul+p{margin-top:8px}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="index.html"><img class="logoimg" src="assets/logo-mark.png" alt="" width="38" height="38">撈邊瓣 <span>LouBinFaan</span> <span class="lbfmark">LBF</span></a><nav><a href="index.html" class="on">搵炒散</a><a href="merchants.html" class="">商戶頁</a><a href="services.html" class="">搵家居服務</a><a href="register.html" class="">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
 <main>
 <div class="regionbar" role="tablist" aria-label="地區切換"><button type="button" id="btnHK" class="on" onclick="setRegion('hk')">香港</button><button type="button" id="btnMO" onclick="setRegion('mo')">澳門</button></div>
 <div id="viewHK">
-<img class="herobanner" src="assets/hero.png" alt="撈邊瓣 LouBinFaan — 我想返工嗰時，得閒嗰時，隨時都搵到工" width="1600" height="900">
-<div class="hero"><h1>邊度缺人，我哋每日幫你搵齊</h1>
-<p>餐飲炒散邊度請人、時薪幾多；家居服務市價幾多 — 全部嚟自公開帖文同商戶公開價目，逐條標明來源同日期。</p>
-<span class="hcount">而家有 <b id="heroCount">37</b> 份香港工請緊人</span><span class="free">完全免費 · 用戶同商戶都唔收錢</span></div>
+<div class="hero"><div class="heroline"><img class="heromark" src="assets/logo-mark.png" alt="" width="38" height="38"><div class="herotext"><h1>邊度缺人，我哋每日幫你搵齊</h1><p>我想返工嗰時，得閒嗰時，隨時都搵到工。</p></div></div>
+<div class="heropills"><span class="hcount">而家有 <b id="heroCount">37</b> 份香港工請緊人</span><span class="free">完全免費 · 用戶同商戶都唔收錢</span></div>
+<p class="herosub">全部嚟自公開帖文同商戶公開價目，逐條標明來源同日期。</p></div>
 
 <div class="filters">
 <div class="frow2"><input id="q" type="search" placeholder="搜尋：店名、工種、地區…" aria-label="搜尋"><button type="button" class="ftoggle" id="fToggle" aria-expanded="false" aria-controls="advFilters">篩選 ▾</button></div>
@@ -208,12 +314,14 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </div>
 </div>
 </div>
+<div class="cattiles" id="cattiles" role="group" aria-label="工種快選"></div>
 <div class="vrow"><span class="small">顯示方式：</span><span class="vtoggle"><button type="button" id="vList" class="on">列表</button><button type="button" id="vCard">卡片</button></span><span class="small">列表模式一屏睇到更多工</span></div>
 <p class="count" id="count"></p>
+<div class="empty" id="emptyState" hidden><svg width="54" height="54" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="12" stroke="#0E7C7B" stroke-width="3.5"/><path d="M30.5 30.5L40 40" stroke="#D9432F" stroke-width="4" stroke-linecap="round"/><path d="M16 21h10" stroke="#F2A93B" stroke-width="3.5" stroke-linecap="round"/></svg><p class="emptyt">呢個篩選暫時冇工</p><p class="small">試下放寬地區或者工種，或者一次過睇返全部崗位。</p><button type="button" class="btn btn-outline" id="emptyReset">睇全部崗位</button></div>
 <div class="grid" id="grid"><article class="card job" data-date="2026-12-28" data-role="主任/部長"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="monthly" data-pmin="10.0"
  data-text="連鎖冰室集團主任 (全職)馬鞍山 / 沙田圍 / 新蒲崗">
-<h3>連鎖冰室集團 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">連</span><span class="shopn">連鎖冰室集團</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">主任/部長</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">新蒲崗</span></div>
 <div><strong>主任 (全職)</strong> · 馬鞍山 / 沙田圍 / 新蒲崗</div>
 <div class="pay">HK$18500+/月 (10h)</div><div class="notes">包福食; 達標獎金; 銀行出糧; MPF</div>
@@ -224,7 +332,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="侍應/樓面"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="monthly" data-pmin="10.0"
  data-text="連鎖冰室集團全職樓面馬鞍山 / 沙田圍 / 新蒲崗">
-<h3>連鎖冰室集團 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">連</span><span class="shopn">連鎖冰室集團</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">新蒲崗</span></div>
 <div><strong>全職樓面</strong> · 馬鞍山 / 沙田圍 / 新蒲崗</div>
 <div class="pay">HK$17500+/月 (10h)</div><div class="notes">可選6h/8h更</div>
@@ -235,7 +343,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="侍應/樓面"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="hourly" data-pmin="65.0"
  data-text="連鎖冰室集團兼職樓面馬鞍山 / 沙田圍 / 新蒲崗">
-<h3>連鎖冰室集團 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">連</span><span class="shopn">連鎖冰室集團</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">新蒲崗</span></div>
 <div><strong>兼職樓面</strong> · 馬鞍山 / 沙田圍 / 新蒲崗</div>
 <div class="pay">HK$65-70/小時</div><div class="notes">時段面議</div>
@@ -246,7 +354,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="廚房"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="monthly" data-pmin="10.0"
  data-text="連鎖冰室集團大工 (全職廚房)馬鞍山 / 沙田圍 / 新蒲崗">
-<h3>連鎖冰室集團 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">連</span><span class="shopn">連鎖冰室集團</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">新蒲崗</span></div>
 <div><strong>大工 (全職廚房)</strong> · 馬鞍山 / 沙田圍 / 新蒲崗</div>
 <div class="pay">HK$21000+/月 (10h)</div><div class="notes">具出品管理經驗</div>
@@ -257,7 +365,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="廚房"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="monthly" data-pmin="10.0"
  data-text="連鎖冰室集團全職廚房馬鞍山 / 沙田圍 / 新蒲崗">
-<h3>連鎖冰室集團 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">連</span><span class="shopn">連鎖冰室集團</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">新蒲崗</span></div>
 <div><strong>全職廚房</strong> · 馬鞍山 / 沙田圍 / 新蒲崗</div>
 <div class="pay">HK$19000+/月 (10h)</div>
@@ -268,7 +376,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="廚房"
  data-areas="馬鞍山 沙田 新蒲崗" data-ptype="hourly" data-pmin="70.0"
  data-text="連鎖冰室集團兼職廚房馬鞍山 / 沙田圍 / 新蒲崗">
-<h3>連鎖冰室集團 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">連</span><span class="shopn">連鎖冰室集團</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">新蒲崗</span></div>
 <div><strong>兼職廚房</strong> · 馬鞍山 / 沙田圍 / 新蒲崗</div>
 <div class="pay">HK$70-75/小時</div><div class="notes">時段面議</div>
@@ -279,7 +387,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><div class="ad" style="margin:0"><b>廣告位（招租中）</b>廣告唔影響崗位排序</div><article class="card job" data-date="2026-12-28" data-role="廚房"
  data-areas="啟德" data-ptype="hourly" data-pmin="75.0"
  data-text="啟德區西班牙餐廳（店名未公開）兼職熱爐廚師 (長炒)啟德">
-<h3>啟德區西班牙餐廳（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc4" aria-hidden="true">啟</span><span class="shopn">啟德區西班牙餐廳（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">啟德</span></div>
 <div><strong>兼職熱爐廚師 (長炒)</strong> · 啟德</div>
 <div class="pay">HK$75-85/小時</div><div class="notes">主要返五六日及公眾假期; 一星期糧; 包膳食</div>
@@ -290,7 +398,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-30" data-role="侍應/樓面"
  data-areas="何文田 葵芳" data-ptype="monthly" data-pmin="16000.0"
  data-text="台式餐廳（店名未公開）全職侍應何文田廣場 / 葵芳廣場">
-<h3>台式餐廳（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc0" aria-hidden="true">台</span><span class="shopn">台式餐廳（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">何文田</span><span class="tag">葵芳</span></div>
 <div><strong>全職侍應</strong> · 何文田廣場 / 葵芳廣場</div>
 <div class="pay">HK$16000-17500/月</div><div class="notes">每月7號銀行出糧</div>
@@ -301,7 +409,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-30" data-role="侍應/樓面"
  data-areas="何文田 葵芳" data-ptype="hourly" data-pmin="65.0"
  data-text="店名未公開（店名未公開）兼職侍應何文田廣場 / 葵芳廣場">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">何文田</span><span class="tag">葵芳</span></div>
 <div><strong>兼職侍應</strong> · 何文田廣場 / 葵芳廣場</div>
 <div class="pay">HK$65/小時</div>
@@ -312,7 +420,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-30" data-role="侍應/樓面"
  data-areas="荃灣" data-ptype="hourly" data-pmin="85.0"
  data-text="如心酒店宴會侍應 (炒散)荃灣西">
-<h3>如心酒店 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc0" aria-hidden="true">如</span><span class="shopn">如心酒店</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">荃灣</span></div>
 <div><strong>宴會侍應 (炒散)</strong> · 荃灣西</div>
 <div class="pay">HK$85/小時</div><div class="notes">指定日子 4/1 7/1 8/1 10/1; 一星期糧; 返曬四日優先</div>
@@ -323,7 +431,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="主任/部長"
  data-areas="灣仔" data-ptype="monthly" data-pmin="10.0"
  data-text="人氣冰室部長 (全職)灣仔 (會展)">
-<h3>人氣冰室 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">人</span><span class="shopn">人氣冰室</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">主任/部長</span><span class="tag">灣仔</span></div>
 <div><strong>部長 (全職)</strong> · 灣仔 (會展)</div>
 <div class="pay">高達 HK$19500/月 (10h)</div><div class="notes">新店開幕招聘; 月結銀行過數</div>
@@ -334,7 +442,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="侍應/樓面"
  data-areas="灣仔" data-ptype="monthly" data-pmin="8.0"
  data-text="人氣冰室侍應 (全職)灣仔 (會展)">
-<h3>人氣冰室 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">人</span><span class="shopn">人氣冰室</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">灣仔</span></div>
 <div><strong>侍應 (全職)</strong> · 灣仔 (會展)</div>
 <div class="pay">高達 HK$18500/月 (10h) / HK$15500 (8h)</div>
@@ -345,7 +453,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="侍應/樓面"
  data-areas="灣仔" data-ptype="hourly" data-pmin="72.0"
  data-text="人氣冰室兼職侍應灣仔 (會展)">
-<h3>人氣冰室 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">人</span><span class="shopn">人氣冰室</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">灣仔</span></div>
 <div><strong>兼職侍應</strong> · 灣仔 (會展)</div>
 <div class="pay">高達 HK$72/小時</div>
@@ -356,7 +464,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="水吧"
  data-areas="灣仔" data-ptype="monthly" data-pmin="10.0"
  data-text="人氣冰室水吧助理 (全職)灣仔 (會展)">
-<h3>人氣冰室 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">人</span><span class="shopn">人氣冰室</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">水吧</span><span class="tag">灣仔</span></div>
 <div><strong>水吧助理 (全職)</strong> · 灣仔 (會展)</div>
 <div class="pay">高達 HK$19500/月 (10h)</div>
@@ -367,7 +475,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="水吧"
  data-areas="灣仔" data-ptype="hourly" data-pmin="75.0"
  data-text="人氣冰室兼職水吧灣仔 (會展)">
-<h3>人氣冰室 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">人</span><span class="shopn">人氣冰室</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">水吧</span><span class="tag">灣仔</span></div>
 <div><strong>兼職水吧</strong> · 灣仔 (會展)</div>
 <div class="pay">高達 HK$75/小時</div>
@@ -378,7 +486,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-30" data-role="侍應/樓面"
  data-areas="沙田" data-ptype="monthly" data-pmin="15500.0"
  data-text="沙田串燒店（店名未公開）全職侍應沙田">
-<h3>沙田串燒店（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc2" aria-hidden="true">沙</span><span class="shopn">沙田串燒店（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">沙田</span></div>
 <div><strong>全職侍應</strong> · 沙田</div>
 <div class="pay">HK$15500-16500/月</div><div class="notes">月出支票糧</div>
@@ -389,7 +497,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-30" data-role="侍應/樓面"
  data-areas="沙田" data-ptype="hourly" data-pmin="55.0"
  data-text="店名未公開（店名未公開）兼職侍應沙田">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">沙田</span></div>
 <div><strong>兼職侍應</strong> · 沙田</div>
 <div class="pay">HK$55-60/小時</div><div class="notes">全表最低時薪</div>
@@ -400,7 +508,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-27" data-role="洗碗"
  data-areas="沙田" data-ptype="hourly" data-pmin="70.0"
  data-text="店名未公開（店名未公開）洗碗 (炒散)沙田">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">洗碗</span><span class="tag">沙田</span></div>
 <div><strong>洗碗 (炒散)</strong> · 沙田</div>
 <div class="pay">HK$70/小時</div><div class="notes">同一內容 12-27 / 12-28 / 12-31 重複出post三次; 10日糧</div>
@@ -411,7 +519,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-27" data-role="洗碗"
  data-areas="將軍澳" data-ptype="hourly" data-pmin="75.0"
  data-text="店名未公開（店名未公開）洗碗 (炒散)將軍澳">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">洗碗</span><span class="tag">將軍澳</span></div>
 <div><strong>洗碗 (炒散)</strong> · 將軍澳</div>
 <div class="pay">HK$75/小時</div>
@@ -422,7 +530,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-27" data-role="侍應/樓面"
  data-areas="荃灣 大圍 銅鑼灣" data-ptype="hourly" data-pmin="70.0"
  data-text="店名未公開（店名未公開）侍應 (炒散)大圍 / 荃灣 / 銅鑼灣">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">荃灣</span><span class="tag">大圍</span><span class="tag">銅鑼灣</span></div>
 <div><strong>侍應 (炒散)</strong> · 大圍 / 荃灣 / 銅鑼灣</div>
 <div class="pay">HK$70-75/小時</div>
@@ -433,7 +541,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-27" data-role="廚房"
  data-areas="銅鑼灣" data-ptype="hourly" data-pmin="75.0"
  data-text="店名未公開（店名未公開）廚房 (炒散)銅鑼灣">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">銅鑼灣</span></div>
 <div><strong>廚房 (炒散)</strong> · 銅鑼灣</div>
 <div class="pay">HK$75/小時</div>
@@ -444,7 +552,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="侍應/樓面"
  data-areas="尖沙咀" data-ptype="hourly" data-pmin="80.0"
  data-text="rosewood 香港瑰麗酒店兼職/炒散樓面侍應尖沙咀">
-<h3>Rosewood 香港瑰麗酒店 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc2" aria-hidden="true">R</span><span class="shopn">Rosewood 香港瑰麗酒店</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">尖沙咀</span></div>
 <div><strong>兼職/炒散樓面侍應</strong> · 尖沙咀</div>
 <div class="pay">HK$80/小時起; 特別日子 HK$90-120/小時</div><div class="notes">長期招聘; 包飯鐘; 星期五銀行出糧; 全表最高時薪</div>
@@ -455,7 +563,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="主任/部長"
  data-areas="西九龍" data-ptype="monthly" data-pmin="17000.0"
  data-text="樂天皇朝全職侍應/高級侍應/部長/副主任西九龍 (環球匯 igc)">
-<h3>樂天皇朝 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">樂</span><span class="shopn">樂天皇朝</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">主任/部長</span><span class="tag">西九龍</span></div>
 <div><strong>全職侍應/高級侍應/部長/副主任</strong> · 西九龍 (環球匯 IGC)</div>
 <div class="pay">底薪 HK$17000-22500/月</div><div class="notes">新店招聘; 每週6天 10h</div>
@@ -466,7 +574,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-30" data-role="廚房"
  data-areas="機場" data-ptype="hourly" data-pmin="75.0"
  data-text="機場人氣一人火鍋店（店名未公開）兼職廚房機場">
-<h3>機場人氣一人火鍋店（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc3" aria-hidden="true">機</span><span class="shopn">機場人氣一人火鍋店（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">機場</span></div>
 <div><strong>兼職廚房</strong> · 機場</div>
 <div class="pay">HK$75-80/小時</div><div class="notes">交通津貼; 包膳食</div>
@@ -477,7 +585,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-27" data-role="廚房"
  data-areas="尖沙咀" data-ptype="hourly" data-pmin="80.0"
  data-text="尖沙咀五星級奢華酒店（店名未公開）兼職樓面侍應/廚房尖沙咀">
-<h3>尖沙咀五星級奢華酒店（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc2" aria-hidden="true">尖</span><span class="shopn">尖沙咀五星級奢華酒店（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">尖沙咀</span></div>
 <div><strong>兼職樓面侍應/廚房</strong> · 尖沙咀</div>
 <div class="pay">HK$80/小時; 特別日子高達 HK$120/小時</div><div class="notes">自由報更制; 星期五銀行出糧</div>
@@ -488,7 +596,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="廚房"
  data-areas="銅鑼灣" data-ptype="monthly" data-pmin="19000.0"
  data-text="日式集團餐廳（店名未公開）全職廚師銅鑼灣">
-<h3>日式集團餐廳（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc3" aria-hidden="true">日</span><span class="shopn">日式集團餐廳（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">銅鑼灣</span></div>
 <div><strong>全職廚師</strong> · 銅鑼灣</div>
 <div class="pay">高達 HK$19000/月</div><div class="notes">新人獎金 HK$3000; 膳食津貼 HK$1200</div>
@@ -499,7 +607,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="侍應/樓面"
  data-areas="銅鑼灣" data-ptype="monthly" data-pmin="19000.0"
  data-text="店名未公開（店名未公開）全職侍應銅鑼灣">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">侍應/樓面</span><span class="tag">銅鑼灣</span></div>
 <div><strong>全職侍應</strong> · 銅鑼灣</div>
 <div class="pay">高達 HK$19000/月</div>
@@ -510,7 +618,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="廚房"
  data-areas="銅鑼灣" data-ptype="monthly" data-pmin="21000.0"
  data-text="店名未公開（店名未公開）樓面主任 / 廚房主任 (全職)銅鑼灣">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">銅鑼灣</span></div>
 <div><strong>樓面主任 / 廚房主任 (全職)</strong> · 銅鑼灣</div>
 <div class="pay">高達 HK$21000/月</div>
@@ -521,7 +629,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="廚房"
  data-areas="銅鑼灣" data-ptype="hourly" data-pmin="68.0"
  data-text="店名未公開（店名未公開）兼職廚房 / 侍應銅鑼灣">
-<h3>店名未公開（店名未公開） <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">店</span><span class="shopn">店名未公開（店名未公開）</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">廚房</span><span class="tag">銅鑼灣</span></div>
 <div><strong>兼職廚房 / 侍應</strong> · 銅鑼灣</div>
 <div class="pay">HK$68-70/小時</div>
@@ -532,7 +640,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-31" data-role="保安"
  data-areas="薄扶林 港島南" data-ptype="hourly" data-pmin="58.0"
  data-text="眾安警衛有限公司早更/夜更替假保安員 (兼職)薄扶林 / 港島南" data-requires="技能欄列 QAS、保安證; 內文: 無需持有保安人員許可證者, 將由公司安排申請及資助考取">
-<h3>眾安警衛有限公司 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc3" aria-hidden="true">眾</span><span class="shopn">眾安警衛有限公司</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">保安</span><span class="tag">薄扶林</span><span class="tag">港島南</span></div>
 <div><strong>早更/夜更替假保安員 (兼職)</strong> · 薄扶林 / 港島南</div>
 <div class="pay">HK$58-62/小時</div><div class="notes">20 空缺; 每天12小時; 每星期1-7日; 聯絡未列 (經 Moovup 申請)</div>
@@ -543,7 +651,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-24" data-role="保安"
  data-areas="大埔" data-ptype="hourly" data-pmin="70.0"
  data-text="THE REGENT (大埔私人屋苑)物管保安及控制室操作員 (兼職)大埔" data-requires="持有有效保安證、QAS">
-<h3>THE REGENT (大埔私人屋苑) <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc3" aria-hidden="true">T</span><span class="shopn">THE REGENT (大埔私人屋苑)</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">保安</span><span class="tag">大埔</span></div>
 <div><strong>物管保安及控制室操作員 (兼職)</strong> · 大埔</div>
 <div class="pay">HK$70/小時 (固定日更 HK$770/天)</div><div class="notes">2 空缺; 固定日更 07:30-19:30; 無經驗可, 有在職培訓</div>
@@ -554,7 +662,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="零售/店務"
  data-areas="中區 港島東 九龍塘 沙田 天水圍 荃灣 屯門 灣仔 銅鑼灣 油尖旺 元朗" data-ptype="hourly" data-pmin="60.0"
  data-text="太古資源有限公司 (GigaSports)兼職店務員 Part time Sales Associate中區 / 港島東 / 九龍塘 / 沙田 / 天水圍 / 荃灣 / 屯門 / 灣仔・銅鑼灣 / 油尖旺 / 元朗">
-<h3>太古資源有限公司 (GigaSports) <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc4" aria-hidden="true">太</span><span class="shopn">太古資源有限公司 (GigaSports)</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">零售/店務</span><span class="tag">中區</span><span class="tag">港島東</span><span class="tag">九龍塘</span><span class="tag">沙田</span><span class="tag">天水圍</span><span class="tag">荃灣</span><span class="tag">屯門</span><span class="tag">灣仔</span><span class="tag">銅鑼灣</span><span class="tag">油尖旺</span><span class="tag">元朗</span></div>
 <div><strong>兼職店務員 Part time Sales Associate</strong> · 中區 / 港島東 / 九龍塘 / 沙田 / 天水圍 / 荃灣 / 屯門 / 灣仔・銅鑼灣 / 油尖旺 / 元朗</div>
 <div class="pay">HK$60-85/小時 (視乎相關零售經驗及工作時數)</div><div class="notes">10 空缺; 每星期2-5天, 每天6-8小時</div>
@@ -565,7 +673,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-24" data-role="零售/店務"
  data-areas="金鐘 堅尼地城" data-ptype="hourly" data-pmin="68.0"
  data-text="Macfield Limited兼職超市零售點店務員金鐘 / 堅尼地城">
-<h3>Macfield Limited <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc3" aria-hidden="true">M</span><span class="shopn">Macfield Limited</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">零售/店務</span><span class="tag">金鐘</span><span class="tag">堅尼地城</span></div>
 <div><strong>兼職超市零售點店務員</strong> · 金鐘 / 堅尼地城</div>
 <div class="pay">HK$68-70/小時</div><div class="notes">4 空缺; 金鐘統一中心/堅尼地城堅城中心麵包零售點; 月結現金支票發薪</div>
@@ -576,7 +684,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-22" data-role="零售/店務"
  data-areas="中區 馬鞍山 沙田 將軍澳" data-ptype="hourly" data-pmin="50.0"
  data-text="健康工房兼職店務員 (兼職健康大使)中區 / 馬鞍山 / 沙田 / 將軍澳">
-<h3>健康工房 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc2" aria-hidden="true">健</span><span class="shopn">健康工房</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">零售/店務</span><span class="tag">中區</span><span class="tag">馬鞍山</span><span class="tag">沙田</span><span class="tag">將軍澳</span></div>
 <div><strong>兼職店務員 (兼職健康大使)</strong> · 中區 / 馬鞍山 / 沙田 / 將軍澳</div>
 <div class="pay">HK$50-60/小時</div><div class="notes">20 空缺</div>
@@ -587,7 +695,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="零售/店務"
  data-areas="銅鑼灣 尖沙咀 沙田 中區 機場 九龍塘" data-ptype="hourly" data-pmin="60.0"
  data-text="LADY M HONG KONG LIMITED兼職店務員銅鑼灣 / 尖沙咀 / 沙田 / 中環 / 機場 / 九龍塘" data-urgent="能即時上班會優先考慮">
-<h3>LADY M HONG KONG LIMITED <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc2" aria-hidden="true">L</span><span class="shopn">LADY M HONG KONG LIMITED</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">零售/店務</span><span class="tag">銅鑼灣</span><span class="tag">尖沙咀</span><span class="tag">沙田</span><span class="tag">中區</span><span class="tag">機場</span><span class="tag">九龍塘</span></div>
 <div><strong>兼職店務員</strong> · 銅鑼灣 / 尖沙咀 / 沙田 / 中環 / 機場 / 九龍塘</div>
 <div class="pay">HK$60-70/小時 (時薪可達 HK$65 或以上)</div><div class="notes">4 空缺</div>
@@ -599,7 +707,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-21" data-role="零售/店務"
  data-areas="尖沙咀 旺角" data-ptype="hourly" data-pmin="70.0"
  data-text="Hong Kong Souvenir Shop兼職售貨員尖沙咀 / 旺角" data-urgent="可即時上班">
-<h3>Hong Kong Souvenir Shop <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc4" aria-hidden="true">H</span><span class="shopn">Hong Kong Souvenir Shop</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">零售/店務</span><span class="tag">尖沙咀</span><span class="tag">旺角</span></div>
 <div><strong>兼職售貨員</strong> · 尖沙咀 / 旺角</div>
 <div class="pay">HK$70/小時</div><div class="notes">原帖標題作兼職售貨員, 內文寫「尖沙咀紀念品店招聘全職售貨員」; 每天10小時(包1小時飯鐘); 每日達標獎金; 聯絡未列</div>
@@ -610,7 +718,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="倉務"
  data-areas="葵涌" data-ptype="hourly" data-pmin="60.0"
  data-text="華茶館倉務員 / 理貨員 (兼職)葵涌" data-urgent="能夠即時上班者優先考慮">
-<h3>華茶館 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">華</span><span class="shopn">華茶館</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">倉務</span><span class="tag">葵涌</span></div>
 <div><strong>倉務員 / 理貨員 (兼職)</strong> · 葵涌</div>
 <div class="pay">HK$60-70/小時</div><div class="notes">每星期3-6日, 每天8小時; 葵涌葵榮路40-44號任合興工業大廈6樓A室; 聯絡未列 (經 Moovup 申請)</div>
@@ -621,7 +729,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="倉務"
  data-areas="屯門" data-ptype="hourly" data-pmin="55.0"
  data-text="DF SUPPLY CHAIN包裝執貨員 (兼職)屯門">
-<h3>DF SUPPLY CHAIN <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc0" aria-hidden="true">D</span><span class="shopn">DF SUPPLY CHAIN</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">倉務</span><span class="tag">屯門</span></div>
 <div><strong>包裝執貨員 (兼職)</strong> · 屯門</div>
 <div class="pay">HK$55-60/小時 (每天 HK$450, 經驗者 HK$480; OT HK$65-70/小時)</div><div class="notes">50 空缺; 藥品奶粉冷氣倉; 現金出星期糧</div>
@@ -632,7 +740,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-21" data-role="倉務"
  data-areas="黃竹坑" data-ptype="hourly" data-pmin="50.0"
  data-text="Stars Toys &amp; Stationery Shop包裝工人/倉務員 (兼職)黃竹坑">
-<h3>Stars Toys &amp; Stationery Shop <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc4" aria-hidden="true">S</span><span class="shopn">Stars Toys &amp; Stationery Shop</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">倉務</span><span class="tag">黃竹坑</span></div>
 <div><strong>包裝工人/倉務員 (兼職)</strong> · 黃竹坑</div>
 <div class="pay">HK$50/小時起</div><div class="notes">20 空缺; 每日即出現金糧; 10:00-23:00 彈性上班時間; 聯絡未列</div>
@@ -642,7 +750,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-23" data-role="零售/店務"
  data-areas="尖沙咀 銅鑼灣 灣仔 中環" data-ptype="hourly" data-pmin="75.0"
  data-text="Toys&quot;R&quot;Us (Hong Kong) Limited兼職店務助理 - 盤點 (臨時工)尖沙咀 / 銅鑼灣 / 灣仔 / 中環" data-urgent="工作期：1月6日至1月7日 (指定日子)">
-<h3>Toys&quot;R&quot;Us (Hong Kong) Limited <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">T</span><span class="shopn">Toys&quot;R&quot;Us (Hong Kong) Limited</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">零售/店務</span><span class="tag">尖沙咀</span><span class="tag">銅鑼灣</span><span class="tag">灣仔</span><span class="tag">中環</span></div>
 <div><strong>兼職店務助理 - 盤點 (臨時工)</strong> · 尖沙咀 / 銅鑼灣 / 灣仔 / 中環</div>
 <div class="pay">HK$75-80/小時 (每小時可達 HK$78, 包括夜班津貼及分店地區津貼)</div><div class="notes">30 空缺; 指定日子短工: 2027年1月6日晚上9時至1月7日早上6時 (必須全時段出勤)</div>
@@ -654,7 +762,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-23" data-role="包裝/生產"
  data-areas="大埔" data-ptype="hourly" data-pmin="65.0"
  data-text="美心食品有限公司臨時工 年糕生產/包裝員大埔工業邨" data-urgent="工作時段：即日至2027年2月2日">
-<h3>美心食品有限公司 <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc4" aria-hidden="true">美</span><span class="shopn">美心食品有限公司</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">包裝/生產</span><span class="tag">大埔</span></div>
 <div><strong>臨時工 年糕生產/包裝員</strong> · 大埔工業邨</div>
 <div class="pay">HK$65-90/小時 (時薪可達 HK$90)</div><div class="notes">50 空缺; 合約期至2027年2月2日; 免費膳食; 跨區廠車</div>
@@ -666,7 +774,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2027-01-01" data-role="清潔"
  data-areas="九龍塘" data-ptype="hourly" data-pmin="65.0"
  data-text="Powerful Joiner Limited (力群)日班醫院清潔員 (兼職)九龍塘">
-<h3>Powerful Joiner Limited (力群) <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">P</span><span class="shopn">Powerful Joiner Limited (力群)</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">清潔</span><span class="tag">九龍塘</span></div>
 <div><strong>日班醫院清潔員 (兼職)</strong> · 九龍塘</div>
 <div class="pay">HK$65/小時</div><div class="notes">10 空缺; 每週工作4-5天 (輪休)</div>
@@ -677,7 +785,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-28" data-role="清潔"
  data-areas="西貢" data-ptype="hourly" data-pmin="120.0"
  data-text="Kam Chan &amp; Company Limited兼職家務助理 (戶外清潔)西貢 (銀線灣)">
-<h3>Kam Chan &amp; Company Limited <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc2" aria-hidden="true">K</span><span class="shopn">Kam Chan &amp; Company Limited</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">清潔</span><span class="tag">西貢</span></div>
 <div><strong>兼職家務助理 (戶外清潔)</strong> · 西貢 (銀線灣)</div>
 <div class="pay">HK$120-130/小時</div><div class="notes">每星期4-6天, 每天6-7小時; 獨立屋室外範圍清潔、剪草及掃地</div>
@@ -688,7 +796,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-29" data-role="清潔"
  data-areas="半山 尖沙咀" data-ptype="hourly" data-pmin="100.0"
  data-text="Winds Enterprises Limited辦公室清潔員及家務助理 (兼職)半山 / 尖沙咀">
-<h3>Winds Enterprises Limited <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc5" aria-hidden="true">W</span><span class="shopn">Winds Enterprises Limited</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">清潔</span><span class="tag">半山</span><span class="tag">尖沙咀</span></div>
 <div><strong>辦公室清潔員及家務助理 (兼職)</strong> · 半山 / 尖沙咀</div>
 <div class="pay">HK$100-150/小時</div><div class="notes">每天3-6小時, 每星期5日; 工作時間及人工面議 (原文); 聯絡未列</div>
@@ -698,7 +806,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-21" data-role="清潔"
  data-areas="香港仔 黃竹坑" data-ptype="hourly" data-pmin="60.0"
  data-text="MasterClean Hygiene Solution Limited店鋪清潔員 (兼職)香港仔 / 黃竹坑" data-urgent="可即時上班優先">
-<h3>MasterClean Hygiene Solution Limited <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc1" aria-hidden="true">M</span><span class="shopn">MasterClean Hygiene Solution Limited</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">清潔</span><span class="tag">香港仔</span><span class="tag">黃竹坑</span></div>
 <div><strong>店鋪清潔員 (兼職)</strong> · 香港仔 / 黃竹坑</div>
 <div class="pay">HK$60-83/小時 (各分店月薪 HK$1,000-3,000, 每天0.5-1小時)</div><div class="notes">2 空缺</div>
@@ -709,7 +817,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 </article><article class="card job" data-date="2026-12-21" data-role="清潔"
  data-areas="荃灣 屯門" data-ptype="hourly" data-pmin="70.0"
  data-text="Ultimate Maintenance Service Company Limited店鋪清潔員 (兼職)荃灣 / 屯門" data-urgent="可即時上班優先">
-<h3>Ultimate Maintenance Service Company Limited <span class="new" data-newbadge style="display:none">新帖</span></h3>
+<h3><span class="tile tc0" aria-hidden="true">U</span><span class="shopn">Ultimate Maintenance Service Company Limited</span> <span class="new" data-newbadge style="display:none">新帖</span></h3>
 <div><span class="tag">清潔</span><span class="tag">荃灣</span><span class="tag">屯門</span></div>
 <div><strong>店鋪清潔員 (兼職)</strong> · 荃灣 / 屯門</div>
 <div class="pay">HK$70-100/小時</div><div class="notes">3 空缺; 千色匯一期/開心廣場等地點, 各地點時數及月薪不一 (原文)</div>
@@ -718,6 +826,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://moovup.com/hk/job/%E5%85%BC%E8%81%B7-%E5%BA%97%E9%8B%AA%E6%B8%85%E6%BD%94%E5%93%A1-(%E8%8D%83%E7%81%A3-%E5%B1%AF%E9%96%80)-%E8%8D%83%E7%81%A3-%E5%B1%AF%E9%96%80/551c7682-4b16-4e30-8886-1411cb4d475a/" target="_blank" rel="noopener">去原帖睇詳情／聯絡</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%80%91Ultimate%20Maintenance%20Service%20Company%20Limited%20%E8%AB%8B%E5%BA%97%E9%8B%AA%E6%B8%85%E6%BD%94%E5%93%A1%20%28%E5%85%BC%E8%81%B7%29%EF%BD%9CHK%2470-100%2F%E5%B0%8F%E6%99%82%EF%BD%9C%E8%8D%83%E7%81%A3%20%2F%20%E5%B1%AF%E9%96%80%20%E2%80%94%20%E5%8E%BB%E5%8E%9F%E5%B8%96%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fmoovup.com%2Fhk%2Fjob%2F%25E5%2585%25BC%25E8%2581%25B7-%25E5%25BA%2597%25E9%258B%25AA%25E6%25B8%2585%25E6%25BD%2594%25E5%2593%25A1-%28%25E8%258D%2583%25E7%2581%25A3-%25E5%25B1%25AF%25E9%2596%2580%29-%25E8%258D%2583%25E7%2581%25A3-%25E5%25B1%25AF%25E9%2596%2580%2F551c7682-4b16-4e30-8886-1411cb4d475a%2F" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article></div>
+<div class="skelwrap" id="skel" aria-hidden="true"><div class="skelrow"></div><div class="skelrow"></div><div class="skelrow"></div><div class="skelrow"></div><div class="skelrow"></div></div>
 <div class="listwrap" id="listwrap"></div>
 <button type="button" id="moreBtn" class="btn morebtn" hidden>載入更多崗位</button>
 <p class="count" id="expiredNote"></p>
@@ -731,7 +840,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <span class="free">完全免費 · 用戶同商戶都唔收錢</span></div>
 <p class="count">顯示 15 個澳門崗位</p>
 <div class="grid"><article class="card jobmo" data-date="2026-12-31">
-<h3>澳門博彩股份有限公司 SJM</h3>
+<h3><span class="tile tc3" aria-hidden="true">澳</span><span class="shopn">澳門博彩股份有限公司 SJM</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職售餅員</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -739,7 +848,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%E9%A4%90%E9%A3%B2-Job-Description/%e5%85%bc%e8%81%b7%e5%94%ae%e9%a4%85%e5%93%a1/95352.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91%E6%BE%B3%E9%96%80%E5%8D%9A%E5%BD%A9%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%20SJM%20%E8%AB%8B%E5%85%BC%E8%81%B7%E5%94%AE%E9%A4%85%E5%93%A1%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25E9%25A4%2590%25E9%25A3%25B2-Job-Description%2F%25e5%2585%25bc%25e8%2581%25b7%25e5%2594%25ae%25e9%25a4%2585%25e5%2593%25a1%2F95352.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>澳門十六浦度假村</h3>
+<h3><span class="tile tc5" aria-hidden="true">澳</span><span class="shopn">澳門十六浦度假村</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職服務員</strong> · 澳門</div>
 <div class="pay">時薪 MOP70</div>
@@ -747,7 +856,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%E9%A4%90%E9%A3%B2-Job-Description/%e5%85%bc%e8%81%b7%e6%9c%8d%e5%8b%99%e5%93%a1/94459.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91%E6%BE%B3%E9%96%80%E5%8D%81%E5%85%AD%E6%B5%A6%E5%BA%A6%E5%81%87%E6%9D%91%20%E8%AB%8B%E5%85%BC%E8%81%B7%E6%9C%8D%E5%8B%99%E5%93%A1%EF%BD%9C%E6%99%82%E8%96%AA%20MOP70%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25E9%25A4%2590%25E9%25A3%25B2-Job-Description%2F%25e5%2585%25bc%25e8%2581%25b7%25e6%259c%258d%25e5%258b%2599%25e5%2593%25a1%2F94459.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>怡和集團 Jardine Matheson (Macau)</h3>
+<h3><span class="tile tc3" aria-hidden="true">怡</span><span class="shopn">怡和集團 Jardine Matheson (Macau)</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>前線員工（兼職）</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -755,7 +864,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%E9%A4%90%E9%A3%B2-Job-Description/%e5%89%8d%e7%b7%9a%e5%93%a1%e5%b7%a5-%e5%85%bc%e8%81%b7-/74203.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91%E6%80%A1%E5%92%8C%E9%9B%86%E5%9C%98%20Jardine%20Matheson%20%28Macau%29%20%E8%AB%8B%E5%89%8D%E7%B7%9A%E5%93%A1%E5%B7%A5%EF%BC%88%E5%85%BC%E8%81%B7%EF%BC%89%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25E9%25A4%2590%25E9%25A3%25B2-Job-Description%2F%25e5%2589%258d%25e7%25b7%259a%25e5%2593%25a1%25e5%25b7%25a5-%25e5%2585%25bc%25e8%2581%25b7-%2F74203.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>金悅軒</h3>
+<h3><span class="tile tc2" aria-hidden="true">金</span><span class="shopn">金悅軒</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>樓面兼職（路環/氹仔）</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -763,7 +872,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%E9%A4%90%E9%A3%B2-Job-Description/%e6%a8%93%e9%9d%a2%e5%85%bc%e8%81%b7/93571.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91%E9%87%91%E6%82%85%E8%BB%92%20%E8%AB%8B%E6%A8%93%E9%9D%A2%E5%85%BC%E8%81%B7%EF%BC%88%E8%B7%AF%E7%92%B0%2F%E6%B0%B9%E4%BB%94%EF%BC%89%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25E9%25A4%2590%25E9%25A3%25B2-Job-Description%2F%25e6%25a8%2593%25e9%259d%25a2%25e5%2585%25bc%25e8%2581%25b7%2F93571.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>金悅軒</h3>
+<h3><span class="tile tc2" aria-hidden="true">金</span><span class="shopn">金悅軒</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>廚房兼職（路環/氹仔）</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -771,7 +880,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com//Job-Search/%E9%A4%90%E9%A3%B2-Job-Description/%e5%bb%9a%e6%88%bf%e5%85%bc%e8%81%b7/93578.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91%E9%87%91%E6%82%85%E8%BB%92%20%E8%AB%8B%E5%BB%9A%E6%88%BF%E5%85%BC%E8%81%B7%EF%BC%88%E8%B7%AF%E7%92%B0%2F%E6%B0%B9%E4%BB%94%EF%BC%89%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2F%2FJob-Search%2F%25E9%25A4%2590%25E9%25A3%25B2-Job-Description%2F%25e5%25bb%259a%25e6%2588%25bf%25e5%2585%25bc%25e8%2581%25b7%2F93578.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>First Sip Coffee</h3>
+<h3><span class="tile tc0" aria-hidden="true">F</span><span class="shopn">First Sip Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職咖啡師</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -779,7 +888,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91First%20Sip%20Coffee%20%E8%AB%8B%E5%85%BC%E8%81%B7%E5%92%96%E5%95%A1%E5%B8%AB%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>Starbucks Coffee</h3>
+<h3><span class="tile tc2" aria-hidden="true">S</span><span class="shopn">Starbucks Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>Part Time Shift Supervisor</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -787,7 +896,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91Starbucks%20Coffee%20%E8%AB%8BPart%20Time%20Shift%20Supervisor%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>Starbucks Coffee</h3>
+<h3><span class="tile tc2" aria-hidden="true">S</span><span class="shopn">Starbucks Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>Part-time Barista 兼職咖啡調配師</strong> · 澳門</div>
 <div class="pay">時薪 MOP$60 起</div><div class="notes">每週至少24小時</div>
@@ -795,7 +904,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%E9%A4%90%E9%A3%B2-Job-Description/Part-time-Barista-%e5%85%bc%e8%81%b7%e5%92%96%e5%95%a1%e8%aa%bf%e9%85%8d%e5%b8%ab/57752.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91Starbucks%20Coffee%20%E8%AB%8BPart-time%20Barista%20%E5%85%BC%E8%81%B7%E5%92%96%E5%95%A1%E8%AA%BF%E9%85%8D%E5%B8%AB%EF%BD%9C%E6%99%82%E8%96%AA%20MOP%2460%20%E8%B5%B7%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25E9%25A4%2590%25E9%25A3%25B2-Job-Description%2FPart-time-Barista-%25e5%2585%25bc%25e8%2581%25b7%25e5%2592%2596%25e5%2595%25a1%25e8%25aa%25bf%25e9%2585%258d%25e5%25b8%25ab%2F57752.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>Starbucks Coffee</h3>
+<h3><span class="tile tc2" aria-hidden="true">S</span><span class="shopn">Starbucks Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>Contract-Based Part-time Barista</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -803,7 +912,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91Starbucks%20Coffee%20%E8%AB%8BContract-Based%20Part-time%20Barista%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>Winson Ltd</h3>
+<h3><span class="tile tc0" aria-hidden="true">W</span><span class="shopn">Winson Ltd</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>餐吧長期兼職</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -811,7 +920,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91Winson%20Ltd%20%E8%AB%8B%E9%A4%90%E5%90%A7%E9%95%B7%E6%9C%9F%E5%85%BC%E8%81%B7%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>大家樂 Café de Coral</h3>
+<h3><span class="tile tc2" aria-hidden="true">大</span><span class="shopn">大家樂 Café de Coral</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>廚房兼職</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -819,7 +928,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91%E5%A4%A7%E5%AE%B6%E6%A8%82%20Caf%C3%A9%20de%20Coral%20%E8%AB%8B%E5%BB%9A%E6%88%BF%E5%85%BC%E8%81%B7%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>First Sip Coffee</h3>
+<h3><span class="tile tc0" aria-hidden="true">F</span><span class="shopn">First Sip Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職咖啡師</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -827,7 +936,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91First%20Sip%20Coffee%20%E8%AB%8B%E5%85%BC%E8%81%B7%E5%92%96%E5%95%A1%E5%B8%AB%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>First Sip Coffee</h3>
+<h3><span class="tile tc0" aria-hidden="true">F</span><span class="shopn">First Sip Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職調酒師</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -835,7 +944,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91First%20Sip%20Coffee%20%E8%AB%8B%E5%85%BC%E8%81%B7%E8%AA%BF%E9%85%92%E5%B8%AB%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>First Sip Coffee</h3>
+<h3><span class="tile tc0" aria-hidden="true">F</span><span class="shopn">First Sip Coffee</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職服務員/兼職樓面</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -843,7 +952,7 @@ form.static .chk:has(input:checked){background:var(--accent2);border-color:var(-
 <div class="src"><a class="go" href="https://jobsearch.hello-jobs.com/Job-Search/%e9%a4%90%e9%a3%b2%e6%a5%ad-Industry-Jobs-%e9%a4%90%e9%a3%b2-Functional-Area-Jobs-in-Macau/$e5$85$bc$e8%81%b7/clr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">去原帖睇詳情／申請</a>
 <a class="sh" href="https://wa.me/?text=%E3%80%90%E6%92%88%E9%82%8A%E7%93%A3%E3%83%BB%E6%BE%B3%E9%96%80%E3%80%91First%20Sip%20Coffee%20%E8%AB%8B%E5%85%BC%E8%81%B7%E6%9C%8D%E5%8B%99%E5%93%A1%2F%E5%85%BC%E8%81%B7%E6%A8%93%E9%9D%A2%EF%BD%9C%E8%96%AA%E9%85%AC%E6%9C%AA%E5%88%97%E6%98%8E%20%E2%80%94%20%E5%8E%BB%E7%9D%87%EF%BC%9Ahttps%3A%2F%2Fjobsearch.hello-jobs.com%2FJob-Search%2F%25e9%25a4%2590%25e9%25a3%25b2%25e6%25a5%25ad-Industry-Jobs-%25e9%25a4%2590%25e9%25a3%25b2-Functional-Area-Jobs-in-Macau%2F%24e5%2485%24bc%24e8%2581%25b7%2Fclr-I48-F10-Keyword.aspx" target="_blank" rel="noopener">WhatsApp 轉發</a></div>
 </article><article class="card jobmo" data-date="2026-12-31">
-<h3>澳門半島西餐廳</h3>
+<h3><span class="tile tc5" aria-hidden="true">澳</span><span class="shopn">澳門半島西餐廳</span></h3>
 <div><span class="tag">兼職</span><span class="tag">澳門</span></div>
 <div><strong>兼職侍應（早更/午更）</strong> · 澳門</div>
 <div class="pay">薪酬未列明</div>
@@ -899,6 +1008,7 @@ document.querySelectorAll('.job').forEach(c => {
   if (age > 7) { c.style.display = 'none'; c.dataset.expired = '1'; expired++; }
   else if (age <= 2) { const b = c.querySelector('[data-newbadge]'); if (b) b.style.display = ''; }
 });
+var CATG={'餐飲':['侍應/樓面','廚房','洗碗','水吧','主任/部長']};
 function apply() {
   const q = document.getElementById('q').value.trim().toLowerCase();
   const a = document.getElementById('fArea').value, r = document.getElementById('fRole').value;
@@ -906,9 +1016,10 @@ function apply() {
   let n = 0;
   document.querySelectorAll('.job').forEach(c => {
     if (c.dataset.expired) return;
+    var catOK = !window.LBF_CAT || (CATG[window.LBF_CAT] ? CATG[window.LBF_CAT].indexOf(c.dataset.role)>-1 : c.dataset.role===window.LBF_CAT);
     const ok = (!q || c.dataset.text.includes(q)) && (!a || c.dataset.areas.includes(a))
       && (!r || c.dataset.role === r) && (!t || c.dataset.ptype === t)
-      && (!p || (c.dataset.ptype === 'hourly' && parseFloat(c.dataset.pmin) >= p));
+      && (!p || (c.dataset.ptype === 'hourly' && parseFloat(c.dataset.pmin) >= p)) && catOK;
     c.style.display = ok ? '' : 'none'; if (ok) n++;
   });
   document.getElementById('count').textContent = '顯示 ' + n + ' 個崗位';
@@ -932,7 +1043,7 @@ function setRegion(r){
 </script>
 </main>
 <div class="sharebar"><a class="wa" href="https://wa.me/?text=%E6%92%88%E9%82%8A%E7%93%A3%EF%BC%9A%E4%BB%8A%E6%97%A5%E9%A4%90%E9%A3%B2%E7%82%92%E6%95%A3%E9%82%8A%E5%BA%A6%E8%AB%8B%E4%BA%BA%E3%80%81%E6%99%82%E8%96%AA%E5%B9%BE%E5%A4%9A%EF%BC%8C%E4%B8%80%E9%A0%81%E7%9D%87%E6%99%92%EF%BC%88%E5%85%8D%E8%B2%BB%EF%BC%89%20https%3A//stchau2-ux.github.io/loubinfaan/index.html" target="_blank" rel="noopener">WhatsApp 分享</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//stchau2-ux.github.io/loubinfaan/index.html" target="_blank" rel="noopener">Facebook 分享</a></div>
-<footer>撈邊瓣 LouBinFaan (LBF) — 免費資訊整理平台。本站資料嚟自公開帖文，詳情以原帖為準；本站唔刊登任何私人電話/WhatsApp 號碼。
+<footer><div class="fnav"><a href="index.html">搵炒散</a><a href="merchants.html">商戶頁</a><a href="services.html">搵家居服務</a><a href="register.html">工人登記</a><a href="about.html">關於／私隱</a></div>撈邊瓣 LouBinFaan (LBF) — 免費資訊整理平台。本站資料嚟自公開帖文，詳情以原帖為準；本站唔刊登任何私人電話/WhatsApp 號碼。
 查詢或要求移除資料：<a href="about.html#takedown">睇下架政策</a>。資料更新：2027-01-01</footer>
 
 <script>
@@ -945,6 +1056,7 @@ function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}ca
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return (h>>>0).toString(36)}
+function tileIdx(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return (h>>>0)%6}
 var REGIONS={'港島':['灣仔','銅鑼灣','薄扶林','港島南','港島東','中區','金鐘','堅尼地城','香港仔','黃竹坑','半山'],'九龍':['尖沙咀','何文田','新蒲崗','啟德','西九龍','油尖旺','油麻地','九龍塘','九龍城'],'新界':['荃灣','葵芳','沙田','大圍','馬鞍山','將軍澳','機場','大埔','屯門','葵涌','西貢','元朗','天水圍']};
 var chipState={kind:'all',v:''};
 var listExpanded=false;
@@ -952,7 +1064,7 @@ var byKey={};
 
 function cardData(c){
   var h3=c.querySelector('h3');
-  var shop=h3?h3.childNodes[0].textContent.trim():'';
+  var shopEl=h3?h3.querySelector('.shopn'):null; var shop=shopEl?shopEl.textContent.trim():(h3?h3.childNodes[0].textContent.trim():'');
   var strong=c.querySelector('strong');
   var roleLine=strong?strong.parentNode.textContent.trim():'';
   var role=strong?strong.textContent.trim():'';
@@ -988,8 +1100,9 @@ function buildRows(cards,wrap){
     var btn=d.wa?'<a class="jwa" href="'+d.wa+'" target="_blank" rel="noopener">WhatsApp 查詢</a>'
       :(d.src?'<a class="jwa alt" href="'+d.src+'" target="_blank" rel="noopener">去原帖申請</a>':'');
     var row=document.createElement('div'); row.className='jrow'; row.dataset.key=c._key;
-    row.innerHTML='<div class="jrow-main"><div class="jpay">'+esc(d.pay)+'</div>'
+    row.innerHTML='<div class="jrow-main"><span class="tile tc'+tileIdx(d.shop)+'" aria-hidden="true">'+esc(d.shop.charAt(0)||'？')+'</span>'
       +'<div class="jmid"><div class="jrole">'+esc(d.role)+(d.isNew?' <span class="new">新帖</span>':'')+' <span class="workedflag" hidden>✓ 返過</span></div>'
+      +'<div class="jpay">'+esc(d.pay)+'</div>'
       +'<div class="jsub">'+esc(d.district)+' · '+esc(d.shop)+(typeLabel?' · '+typeLabel:'')+'</div>'
       +(d.urgent?'<div class="jurg"><span class="ubadge">急聘</span>'+esc(d.urgent)+'</div>':'')
       +'</div>'
@@ -1229,5 +1342,78 @@ setView(viewMode);
 })();
 </script>
 <script>document.querySelectorAll('.job').forEach(function(c){var t=c.querySelector('.tag');if(t&&c.dataset.role)t.setAttribute('data-role',c.dataset.role)});</script>
+<script>
+/* LouBinFaan v3 UI layer: category quick-entry tiles, empty state, skeleton.
+   Presentation only — filtering still runs through apply()/postFilter(). */
+(function(){
+"use strict";
+var CATS=[
+ {k:'',label:'全部',roles:null},
+ {k:'餐飲',label:'餐飲',roles:['侍應/樓面','廚房','洗碗','水吧','主任/部長']},
+ {k:'保安',label:'保安',roles:['保安']},
+ {k:'清潔',label:'清潔',roles:['清潔']},
+ {k:'倉務',label:'倉務',roles:['倉務']},
+ {k:'零售/店務',label:'零售',roles:['零售/店務']}
+];
+var hkJobs=[].slice.call(document.querySelectorAll('#viewHK .job'));
+function liveCount(cat){
+  var n=0;
+  hkJobs.forEach(function(c){
+    if(c.dataset.expired)return;
+    if(!cat.roles||cat.roles.indexOf(c.dataset.role)>-1)n++;
+  });
+  return n;
+}
+var wrap=document.getElementById('cattiles');
+var fRole=document.getElementById('fRole');
+function syncTiles(){
+  var cur=window.LBF_CAT||'';
+  [].forEach.call(wrap.children,function(b){b.classList.toggle('on',b.getAttribute('data-cat')===cur)});
+}
+CATS.forEach(function(cat){
+  var b=document.createElement('button');
+  b.type='button'; b.className='cattile'; b.setAttribute('data-cat',cat.k);
+  b.innerHTML='<span class="cl">'+cat.label+'</span><span class="cn">'+liveCount(cat)+' 份工</span>';
+  b.addEventListener('click',function(){
+    window.LBF_CAT=cat.k;
+    window.__tileSet=true;
+    fRole.value=(cat.roles&&cat.roles.length===1)?cat.k:'';
+    fRole.dispatchEvent(new Event('change'));
+    window.__tileSet=false;
+    syncTiles();
+  });
+  wrap.appendChild(b);
+});
+syncTiles();
+fRole.addEventListener('change',function(){
+  if(window.__tileSet||window.__syncing)return;
+  window.LBF_CAT=fRole.value;
+  syncTiles();
+  window.__syncing=true;
+  fRole.dispatchEvent(new Event('change'));
+  window.__syncing=false;
+});
+var countEl=document.getElementById('count'), emptyEl=document.getElementById('emptyState');
+function syncEmpty(){
+  var m=/顯示\s*(\d+)/.exec(countEl.textContent||'');
+  emptyEl.hidden=!(m&&m[1]==='0');
+}
+new MutationObserver(syncEmpty).observe(countEl,{childList:true,characterData:true,subtree:true});
+syncEmpty();
+document.getElementById('emptyReset').addEventListener('click',function(){
+  var q=document.getElementById('q'); q.value='';
+  document.getElementById('fType').value='';
+  document.getElementById('fPay').value='0';
+  var all=document.querySelector('#chips .chip[data-chip="all"]');
+  if(all)all.click();
+  window.LBF_CAT=''; window.__tileSet=true;
+  fRole.value=''; fRole.dispatchEvent(new Event('change'));
+  window.__tileSet=false; syncTiles();
+  q.dispatchEvent(new Event('input'));
+});
+var skel=document.getElementById('skel');
+if(skel){setTimeout(function(){skel.classList.add('bye'); setTimeout(function(){if(skel.parentNode)skel.remove()},280);},260);}
+})();
+</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body></html>
