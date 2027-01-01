@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://slashhk.example/sitemap.xml
+Sitemap: https://stchau2-ux.github.io/slashhk/sitemap.xml
