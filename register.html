@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>工人登記｜撈邊瓣 LouBinFaan</title>
 <meta name="description" content="免費登記你想返嘅工種、地區同意時間，有啱嘅餐飲炒散更次就通知你。資料保存 6 個月，唔出售個資。">
-<link rel="canonical" href="https://stchau2-ux.github.io/loubinfaan/register.html">
+<link rel="canonical" href="https://slashhk.example/register.html">
 <meta name="theme-color" content="#1a1a2e">
 <meta property="og:type" content="website"><meta property="og:site_name" content="撈邊瓣 LouBinFaan">
 <meta property="og:title" content="工人登記｜撈邊瓣 LouBinFaan"><meta property="og:description" content="免費登記你想返嘅工種、地區同意時間，有啱嘅餐飲炒散更次就通知你。資料保存 6 個月，唔出售個資。">
-<meta property="og:url" content="https://stchau2-ux.github.io/loubinfaan/register.html"><meta property="og:image" content="https://stchau2-ux.github.io/loubinfaan/icon-512.png">
+<meta property="og:url" content="https://slashhk.example/register.html"><meta property="og:image" content="https://slashhk.example/icon-512.png">
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="工人登記｜撈邊瓣 LouBinFaan"><meta name="twitter:description" content="免費登記你想返嘅工種、地區同意時間，有啱嘅餐飲炒散更次就通知你。資料保存 6 個月，唔出售個資。">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -73,25 +73,29 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 26px;color:var(--muted);fo
 footer a{color:var(--accent2)}
 .small{font-size:13.5px;color:var(--muted)}
 ul{padding-left:20px}
+
+/* --- design polish 2027-01-01: hierarchy, spacing, local feel --- */
+.src a.sh{background:#eef7f0;color:#128c4a;border:1.5px solid #25d366}
+.src a.wa{background:#25d366;color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.pay{font-size:22px}
+.card h3{font-size:16px}
+.card{border-radius:16px;box-shadow:0 2px 10px rgba(26,26,46,.08)}
+section.blk{border-radius:16px}
+.lbfmark{background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:1px;margin-left:8px;vertical-align:middle}
+footer{border-top:1px solid var(--line);padding-top:14px}
+.qbtn{padding:8px 14px;min-height:40px;font-size:14px;margin-top:6px}
 </style></head><body>
-<header><div class="wrap"><a class="logo" href="index.html">撈邊瓣 <span>LouBinFaan</span></a><nav><a href="index.html" class="">搵炒散</a><a href="services.html" class="">搵家居服務</a><a href="register.html" class="on">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="index.html">撈邊瓣 <span>LouBinFaan</span> <span class="lbfmark">LBF</span></a><nav><a href="index.html" class="">搵炒散</a><a href="services.html" class="">搵家居服務</a><a href="register.html" class="on">工人登記</a><a href="about.html" class="">關於/私隱</a></nav></div></header>
 <main>
 <div class="hero"><h1>工人登記（免費）</h1>
 <p>留低你想返嘅工種、地區同意時間，有啱嘅更次我哋會通知你。唔收任何費用，唔承諾即刻有工 — 有就通知，冇就唔會煩你。</p>
 <span class="free">完全免費</span></div>
-<section class="blk"><h2>登記表格</h2>
-<p class="small">本站係靜態網站，表格暫時以電郵方式送出（上線前 placeholder）。你提供嘅聯絡資料只用作更次通知，保存 6 個月後刪除，唔會賣俾任何人。</p>
-<form class="static" action="mailto:stchau2@gmail.com" method="post" enctype="text/plain">
-<input name="name" placeholder="點稱呼你" required>
-<input name="contact" placeholder="聯絡方法（WhatsApp/電話，你自願提供）" required>
-<select name="role"><option>侍應/樓面</option><option>廚房</option><option>洗碗</option><option>水吧</option><option>主任/部長</option><option>其他</option></select>
-<input name="areas" placeholder="可返地區（例：沙田、荃灣）">
-<input name="times" placeholder="可返時間（例：週末、夜晚）">
-<label class="small"><input type="checkbox" required style="width:auto"> 我同意撈邊瓣收集以上資料，只用作更次通知，保存 6 個月後刪除（詳見私隱頁）。</label>
-<button type="submit">登記（電郵送出）</button>
-</form></section>
+<section class="blk"><h2>點樣登記</h2>
+<p class="small">本站唔設電郵聯絡，登記經 Facebook 專頁私訊進行：撳下面個掣去我哋專頁，私訊話我哋知以下資料就得。你提供嘅聯絡資料只用作更次通知，保存 6 個月後刪除，唔會賣俾任何人。</p>
+<p>私訊內容請包括：① 點稱呼你 ② 聯絡方法（WhatsApp/電話，你自願提供）③ 想返嘅工種（侍應/樓面、廚房、洗碗、水吧、主任/部長、其他）④ 可返地區（例：沙田、荃灣）⑤ 可返時間（例：週末、夜晚）。私訊即代表你同意撈邊瓣收集以上資料，只用作更次通知，保存 6 個月後刪除（詳見私隱頁）。</p>
+<p><a class="btn qbtn" href="https://www.facebook.com/profile.php?id=61597961116941" target="_blank" rel="noopener">Facebook 專頁聯絡</a></p></section>
 <div class="ad"><b>廣告位（招租中）</b>廣告唔影響更次通知</div></main>
-<div class="sharebar"><a class="wa" href="https://wa.me/?text=%E6%92%88%E9%82%8A%E7%93%A3%EF%BC%9A%E5%85%8D%E8%B2%BB%E7%99%BB%E8%A8%98%E9%A4%90%E9%A3%B2%E7%82%92%E6%95%A3%E6%9B%B4%E6%AC%A1%E9%80%9A%E7%9F%A5%20https%3A//LouBinFaan.example/register.html" target="_blank" rel="noopener">WhatsApp 分享</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//LouBinFaan.example/register.html" target="_blank" rel="noopener">Facebook 分享</a></div>
+<div class="sharebar"><a class="wa" href="https://wa.me/?text=%E6%96%9C%E6%A1%BF%E6%B8%AF%EF%BC%9A%E5%85%8D%E8%B2%BB%E7%99%BB%E8%A8%98%E9%A4%90%E9%A3%B2%E7%82%92%E6%95%A3%E6%9B%B4%E6%AC%A1%E9%80%9A%E7%9F%A5%20https%3A//slashhk.example/register.html" target="_blank" rel="noopener">WhatsApp 分享</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//slashhk.example/register.html" target="_blank" rel="noopener">Facebook 分享</a></div>
 <footer>撈邊瓣 LouBinFaan (LBF) — 免費資訊整理平台。本站資料嚟自公開帖文，詳情以原帖為準；本站唔刊登任何私人電話/WhatsApp 號碼。
 查詢或要求移除資料：<a href="about.html#takedown">睇下架政策</a>。資料更新：2027-01-01</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
